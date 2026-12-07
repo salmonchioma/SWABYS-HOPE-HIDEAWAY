@@ -18,7 +18,7 @@
   <!-- Firebase SDK (Modular CDN) -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.7.3/firebase-app.js';
-    import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, where, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.7.3/firebase-firestore.js';
+    import { getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc, query, where, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.7.3/firebase-firestore.js';
     import { getStorage, ref, uploadBytesResumable, getDownloadURL, deleteObject } from 'https://www.gstatic.com/firebasejs/11.7.3/firebase-storage.js';
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/11.7.3/firebase-auth.js';
 
@@ -71,12 +71,28 @@
       if (typeof updateNavAvatar === 'function') updateNavAvatar();
       if (typeof updateAuthUI === 'function') updateAuthUI();
 
-      // Show admin button only to the admin account — invisible to everyone else
+      // Show admin button only to the owner or to team members the owner added — invisible to everyone else
       const adminSection = document.getElementById('adminAccessSection');
       if (adminSection) {
-        adminSection.style.display = (user && user.uid === ADMIN_UID) ? '' : 'none';
+        adminSection.style.display = 'none';
+        const ok = await window._isAdminUser(user);
+        // make sure the user hasn't changed while we were checking
+        if (ok && window._currentUser && user && window._currentUser.uid === user.uid) adminSection.style.display = '';
       }
     });
+
+    // True for the owner, or for a team member whose verified email is listed in the `admins` collection
+    // (same rule admin.html uses to let people in).
+    window._isAdminUser = async (user) => {
+      if (!user) return false;
+      if (user.uid === ADMIN_UID) return true;
+      try {
+        const email = (user.email || '').toLowerCase();
+        if (!email || !user.emailVerified) return false;
+        const snap = await getDoc(doc(db, 'admins', email));
+        return snap.exists();
+      } catch (e) { return false; }
+    };
 
     window._signInGoogle = async () => {
       const errEl = document.getElementById('authModalError');
@@ -96,8 +112,10 @@
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
       try {
+        // Already signed in as an admin or team member? Go straight to the dashboard.
+        if (await window._isAdminUser(window._currentUser)) { window.location.href = 'admin.html'; return; }
         const result = await signInWithPopup(auth, provider);
-        if (result.user.uid !== ADMIN_UID) {
+        if (!(await window._isAdminUser(result.user))) {
           // Wrong account — sign them back out immediately
           await window._fb.signOut(auth);
           if (errEl) { errEl.textContent = 'Access denied. Not an authorised admin account.'; errEl.style.display = 'block'; }
