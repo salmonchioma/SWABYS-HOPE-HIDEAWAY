@@ -218,9 +218,10 @@
 
         // Load rooms
         try {
-          const rSnap = await getDocs(query(collection(db, 'rooms'), orderBy('order')));
+          const rSnap = await getDocs(collection(db, 'rooms'));
           const rooms = [];
           rSnap.forEach(d => rooms.push({ id: d.id, ...d.data() }));
+          rooms.sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
           window._roomsData = rooms;
           window._roomsRendered = false;
           renderRooms();

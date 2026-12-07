@@ -1039,8 +1039,10 @@ async function saveFeature(editId) {
 /* ── Rooms ──────────────────────────────── */
 async function loadRooms() {
   const { db, collection, getDocs, query, orderBy } = window._fb;
-  const snap = await getDocs(query(collection(db, 'rooms'), orderBy('order')));
+  // No orderBy('order') in the query: Firestore silently drops docs missing that field
+  const snap = await getDocs(collection(db, 'rooms'));
   const items = []; snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+  items.sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
   const el = document.getElementById('roomsList');
   if (items.length === 0) { el.innerHTML = '<div class="empty-state">No rooms yet</div>'; return; }
 
@@ -1310,7 +1312,13 @@ async function saveRoom(editId) {
     data.images = finalUrls;
     data.imageUrl = finalUrls[0] || '';
     if (editId) { await updateDoc(doc(db, 'rooms', editId), data); }
-    else { await addDoc(collection(db, 'rooms'), data); }
+    else {
+      // give new rooms an order so they go to the end of the list
+      const existing = await window._fb.getDocs(collection(db, 'rooms'));
+      let maxOrder = -1; existing.forEach(d => { const o = d.data().order; if (typeof o === 'number' && o > maxOrder) maxOrder = o; });
+      data.order = maxOrder + 1;
+      await addDoc(collection(db, 'rooms'), data);
+    }
     closeModal(); await loadRooms(); showToast('Room saved');
   } catch(e) { console.error(e); showToast('Save failed. Try again.'); }
   finally { btn.disabled = false; btn.textContent = 'Save'; }
@@ -2500,8 +2508,10 @@ async function openAddBookingModal() {
   let roomOptions = '<option value="">Select a room…</option>';
   try {
     const { db, collection, getDocs, query, orderBy } = window._fb;
-    const snap = await getDocs(query(collection(db, 'rooms'), orderBy('order')));
-    snap.forEach(d => {
+    const snap = await getDocs(collection(db, 'rooms'));
+    const _rdocs = []; snap.forEach(d => _rdocs.push(d));
+    _rdocs.sort((a, b) => (a.data().order ?? 9999) - (b.data().order ?? 9999));
+    _rdocs.forEach(d => {
       const r = d.data();
       _abRooms.push({ id: d.id, name: r.name || d.id, price: r.price || 0 });
       roomOptions += `<option value="${r.name || d.id}" data-price="${r.price||0}">${r.name || d.id}${r.price ? ' — $' + r.price + '/night' : ''}</option>`;
