@@ -95,17 +95,21 @@
   </script>
 
   <style>
-/* Swaby's Hope Hideaway — Admin · deep forest + champagne brass · Playfair Display + DM Sans */
+/* Swaby's Hope Hideaway — Admin · charcoal + gold + crimson (matches the public site) · Playfair Display + DM Sans */
 :root{
-  --bg:#0A110C;--side:#080E0A;--panel:#0F1912;--panel-2:#142019;
-  --line:rgba(232,224,200,.09);--line-gold:rgba(201,169,97,.26);
-  --gold:#C9A961;--gold-bright:#E0C88A;--gold-deep:#8E7438;--gold-soft:rgba(201,169,97,.12);--gold-faint:rgba(201,169,97,.05);
-  --text:#ECE7DB;--text-2:#B5B8AC;--text-dim:#868C80;
-  --danger:#E07A70;--danger-soft:rgba(224,122,112,.1);--success:#7DBF8E;--success-soft:rgba(125,191,142,.1);--warning:#E2A04B;--warning-soft:rgba(226,160,75,.1);
-  --noir:var(--bg);--noir-soft:var(--side);--surface:var(--panel);--surface-2:var(--panel-2);--card:var(--panel);--card-hover:rgba(201,169,97,.04);
+  --bg:#2A2D35;--side:#22252C;--panel:#323640;--panel-2:#3A3F4B;
+  --line:rgba(232,226,216,.10);--line-gold:rgba(248,196,76,.30);
+  --gold:#F8C44C;--gold-bright:#FBD780;--gold-deep:#D6A01E;--gold-soft:rgba(248,196,76,.14);--gold-faint:rgba(248,196,76,.06);
+  --crimson:#D4145A;--crimson-soft:rgba(212,20,90,.14);--orange:#E8730C;
+  --text:#F5F0EA;--text-2:#C4C9D2;--text-dim:#9097A4;
+  --danger:#F0788A;--danger-soft:rgba(240,120,138,.12);--success:#7DBF8E;--success-soft:rgba(125,191,142,.1);--warning:#E2A04B;--warning-soft:rgba(226,160,75,.1);
+  --noir:var(--bg);--noir-soft:var(--side);--surface:var(--panel);--surface-2:var(--panel-2);--card:var(--panel);--card-hover:rgba(248,196,76,.05);
   --border:var(--line);--border-copper:var(--line-gold);--copper:var(--gold);--copper-light:var(--gold-bright);--copper-deep:var(--gold-deep);--copper-shine:var(--gold-bright);--copper-soft:var(--gold-soft);--copper-faint:var(--gold-faint);
   --ease:cubic-bezier(.16,1,.3,1);--nav-h:60px;--side-w:264px;--serif:'Playfair Display',Georgia,serif;
 }
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:3px;z-index:100000;background:linear-gradient(90deg,var(--crimson),var(--orange),var(--gold))}
+.drawer-brand{border-bottom-color:var(--line-gold)!important}
+.nav-link.active,.nav-link:hover{border-left-color:var(--crimson)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{height:100%;-webkit-font-smoothing:antialiased}
 body{font-family:'DM Sans',system-ui,sans-serif;font-size:.9rem;background:var(--bg);color:var(--text);line-height:1.6;min-height:100dvh;overflow-x:hidden}
@@ -137,7 +141,7 @@ img{display:block;max-width:100%}button{font:inherit;cursor:pointer;border:none;
 .nav-link:hover{background:var(--gold-faint);color:var(--text)}
 .nav-link.active{background:var(--gold-soft);color:var(--gold-bright)}
 .nav-link.active::before{content:'';position:absolute;left:0;top:25%;bottom:25%;width:2px;border-radius:2px;background:var(--gold)}
-.nav-badge{display:none;margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--gold);color:#0E1A10;font-size:.68rem;font-weight:700;align-items:center;justify-content:center}
+.nav-badge{display:none;margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--gold);color:#2A2D35;font-size:.68rem;font-weight:700;align-items:center;justify-content:center}
 .drawer-foot{margin-top:auto;padding-top:1.25rem}
 .who{display:flex;align-items:center;gap:.65rem;padding:.75rem .5rem;border-top:1px solid var(--line)}
 .avatar{width:34px;height:34px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--line-gold);color:var(--gold-bright);display:flex;align-items:center;justify-content:center;font-family:var(--serif);flex-shrink:0}
@@ -175,7 +179,7 @@ img{display:block;max-width:100%}button{font:inherit;cursor:pointer;border:none;
 /* buttons + forms */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.6rem 1.15rem;border-radius:6px;font-size:.82rem;font-weight:600;letter-spacing:.01em;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease)}
 .btn:disabled{opacity:.55;cursor:default}
-.btn-copper{background:var(--gold);color:#0E1A10}.btn-copper:hover:not(:disabled){background:var(--gold-bright)}
+.btn-copper{background:var(--gold);color:#2A2D35}.btn-copper:hover:not(:disabled){background:var(--gold-bright)}
 .btn-outline{border-color:var(--line-gold);color:var(--text-2)}.btn-outline:hover{border-color:var(--gold);color:var(--gold-bright)}
 .btn-danger{color:var(--danger);border-color:rgba(224,122,112,.3)}.btn-danger:hover{background:var(--danger-soft)}
 .btn-sm{padding:.38rem .8rem;font-size:.75rem}
@@ -263,7 +267,7 @@ select option{background:var(--panel);color:var(--text)}
 .req-toolbar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
 .req-chip{padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line-gold);font-size:.78rem;font-weight:600;color:var(--text-2);white-space:nowrap;transition:all .2s}
 .req-chip:hover{border-color:var(--gold);color:var(--gold-bright)}
-.req-chip.active{background:var(--gold);color:#0E1A10;border-color:var(--gold)}
+.req-chip.active{background:var(--gold);color:#2A2D35;border-color:var(--gold)}
 .req-chip .cnt{margin-left:6px;opacity:.7;font-size:.72rem}
 .req-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));align-items:start}
 .req-card{border:1px solid var(--line);border-left:2px solid var(--gold);border-radius:10px;background:var(--panel);padding:1.1rem;display:flex;flex-direction:column;min-width:0}
@@ -385,7 +389,6 @@ select option{background:var(--panel);color:var(--text)}
     <div class="drawer-section-label">Website content</div>
     <button class="nav-link" data-tab="features" onclick="switchTab('features');closeDrawer()">Feature cards</button>
     <button class="nav-link" data-tab="rooms" onclick="switchTab('rooms');closeDrawer()">Rooms</button>
-    <button class="nav-link" data-tab="events" onclick="switchTab('events');closeDrawer()">Events &amp; weddings</button>
     <button class="nav-link" data-tab="capacity" onclick="switchTab('capacity');closeDrawer()">Capacity stats</button>
     <button class="nav-link" data-tab="pageimages" onclick="switchTab('pageimages');closeDrawer()">Page images</button>
   </div>
@@ -425,7 +428,6 @@ select option{background:var(--panel);color:var(--text)}
         <div><h2 class="section-title" id="ovGreeting">Welcome</h2><p class="section-sub" id="ovDate"></p></div>
         <button class="btn btn-outline" onclick="loadAllData()">Refresh</button>
       </div>
-      <div class="ledger" id="ovLedger"></div>
       <div class="ov-cols">
         <div class="panel"><h3 class="panel-title">Arriving in the next 7 days</h3><div id="ovArrivals"></div></div>
         <div class="panel"><h3 class="panel-title">Needs your attention</h3><div id="ovAttention"></div></div>
@@ -480,18 +482,7 @@ select option{background:var(--panel);color:var(--text)}
     </div>
 
     <!-- EVENTS -->
-    <div class="dash-section" id="tab-events">
-      <div class="section-header">
-        <div>
-          <div class="section-eyebrow">Celebrations</div>
-          <h2 class="section-title">Events &amp; Weddings</h2>
-        </div>
-        <button class="btn btn-copper" onclick="openEventModal()">Add Photos</button>
-      </div>
-      <div class="items-grid" id="eventsList"></div>
-    </div>
-
-    <!-- CAPACITY -->
+<!-- CAPACITY -->
     <div class="dash-section" id="tab-capacity">
       <div class="section-header">
         <div>
@@ -790,7 +781,7 @@ function gv(id) { return document.getElementById(id)?.value?.trim() || ''; }
 /* ── Load all ───────────────────────────── */
 async function loadAllData() {
   const o = window._role === 'owner', p = window._perms || {}, jobs = [];
-  if (o) jobs.push(loadFeatures(), loadRooms(), loadEvents(), loadCapacity(), loadTeam());
+  if (o) jobs.push(loadFeatures(), loadRooms(), loadCapacity(), loadTeam());
   if (o || p.bookings) jobs.push(loadBookings());
   if (o || p.requests) jobs.push(loadServiceRequests());
   await Promise.all(jobs);
@@ -1534,6 +1525,7 @@ function _fmtBookedOn(ts, withTime) {
 
 /* ── Payment status helpers (deposit / balance / cash) ── */
 const _money = n => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function _isFailedPayment(b) { return [b.status, b.paymentStatus].some(s => /fail/i.test(String(s || ''))); }
 function _hasBalance(b) { return (b.status === 'confirmed') && typeof b.balanceDue === 'number' && b.balanceDue > 0; }
 function _payBadge(b) {
   if (b.status !== 'confirmed' || typeof b.balanceDue !== 'number') return '';
@@ -1567,7 +1559,14 @@ async function loadBookings() {
   const { db, collection, getDocs, query, orderBy } = window._fb;
   try {
     const snap = await getDocs(query(collection(db, 'bookings'), orderBy('createdAt', 'desc')));
-    const items = []; snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+    const items = []; snap.forEach(d => { const b = d.data(); if (!_isFailedPayment(b)) items.push({ id: d.id, ...b }); });
+
+    try {
+      const { getDocs: _gd, collection: _col } = window._fb;
+      const ps = await _gd(_col(db, 'userProfiles')); const pm = {};
+      ps.forEach(p => pm[p.id] = p.data());
+      items.forEach(b => { const p = pm[b.uid] || {}; if (!b.phone && p.phone) b.phone = p.phone; if (!b.guestName && p.displayName) b.guestName = p.displayName; });
+    } catch (e) { console.warn('Could not load guest profiles:', e); }
 
     window._pendingBookings = items.filter(b => (b.status || 'pending') === 'pending').length;
     window._bookingItems = items;
@@ -2042,7 +2041,7 @@ function renderEditCalendar() {
     if (isPast || booked) {
       html += `<div style="text-align:center;padding:6px 2px;font-size:0.75rem;border-radius:5px;color:var(--text-dim);text-decoration:line-through;cursor:not-allowed;user-select:none;" title="${booked?'Booked':''}">${d}</div>`;
     } else if (isCi || isCo) {
-      html += `<div onclick="editCalSelectDate('${ds}')" style="text-align:center;padding:6px 2px;font-size:0.75rem;border-radius:5px;background:var(--gold);color:#0E1A10;font-weight:700;cursor:pointer;user-select:none;">${d}</div>`;
+      html += `<div onclick="editCalSelectDate('${ds}')" style="text-align:center;padding:6px 2px;font-size:0.75rem;border-radius:5px;background:var(--gold);color:#2A2D35;font-weight:700;cursor:pointer;user-select:none;">${d}</div>`;
     } else if (inRange) {
       html += `<div onclick="editCalSelectDate('${ds}')" style="text-align:center;padding:6px 2px;font-size:0.75rem;border-radius:5px;background:rgba(201,169,97,0.2);color:var(--gold-bright);font-weight:600;cursor:pointer;user-select:none;">${d}</div>`;
     } else {
@@ -2408,21 +2407,10 @@ function applyRole() {
 /* ── Overview ────────────────────────────── */
 const _m0 = n => '$' + Math.round(Number(n) || 0).toLocaleString('en-US');
 function renderOverview() {
-  const L = document.getElementById('ovLedger'); if (!L) return;
   const B = window._bookingItems || [], today = window._localToday();
   const st = b => b.status || 'pending';
   const live = B.filter(b => st(b) !== 'cancelled');
-  const cell = (v, l, hot) => `<div><b class="${hot ? 'hot' : ''}">${v}</b><span>${l}</span></div>`;
   const pending = B.filter(b => st(b) === 'pending').length;
-  const due = B.filter(_hasBalance).reduce((s, b) => s + b.balanceDue, 0);
-  const monthVal = live.filter(b => (b.checkIn || '').startsWith(today.slice(0, 7))).reduce((s, b) => s + (Number(b.total) || 0), 0);
-  L.innerHTML =
-    cell(live.filter(b => b.checkIn === today).length, 'Arriving today') +
-    cell(live.filter(b => st(b) === 'confirmed' && b.checkIn <= today && b.checkOut > today).length, 'Guests in house') +
-    cell(live.filter(b => b.checkOut === today).length, 'Departing today') +
-    cell(pending, 'Awaiting confirmation', pending > 0) +
-    cell(_m0(monthVal), 'Booked this month') +
-    cell(_m0(due), 'Balance outstanding', due > 0);
 
   const h = new Date().getHours();
   document.getElementById('ovGreeting').textContent = (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + (window._me && window._me.displayName ? ', ' + window._me.displayName.split(' ')[0] : '');
@@ -2696,7 +2684,7 @@ function renderAbCalendar() {
     if (isPast || booked) {
       html += `<div style="text-align:center;padding:6px 2px;font-size:0.75rem;border-radius:5px;color:var(--text-dim);text-decoration:line-through;cursor:not-allowed;user-select:none;" title="${booked?'Booked':''}">${d}</div>`;
     } else if (isCi || isCo) {
-      html += `<div onclick="abCalSelectDate('${ds}')" style="text-align:center;padding:6px 2px;font-size:0.75rem;border-radius:5px;background:var(--gold);color:#0E1A10;font-weight:700;cursor:pointer;user-select:none;">${d}</div>`;
+      html += `<div onclick="abCalSelectDate('${ds}')" style="text-align:center;padding:6px 2px;font-size:0.75rem;border-radius:5px;background:var(--gold);color:#2A2D35;font-weight:700;cursor:pointer;user-select:none;">${d}</div>`;
     } else if (inRange) {
       html += `<div onclick="abCalSelectDate('${ds}')" style="text-align:center;padding:6px 2px;font-size:0.75rem;border-radius:5px;background:rgba(201,169,97,0.2);color:var(--gold-bright);font-weight:600;cursor:pointer;user-select:none;">${d}</div>`;
     } else {

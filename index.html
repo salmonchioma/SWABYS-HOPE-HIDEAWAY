@@ -84,7 +84,7 @@
       try {
         await signInWithPopup(auth, googleProvider);
         // onAuthStateChanged fires → profile loads → show profile panel
-        if (typeof _showProfilePanel === 'function') _showProfilePanel();
+        if (typeof closeAccountModal === 'function') closeAccountModal();
       } catch(e) { if (errEl) { errEl.textContent = e.message; errEl.style.display='block'; } }
     };
 
@@ -124,7 +124,7 @@
       if (!email||!pass) { if(errEl){errEl.textContent='Enter email and password.';errEl.style.display='block';} return; }
       try {
         await signInWithEmailAndPassword(auth, email, pass);
-        if (typeof _showProfilePanel === 'function') _showProfilePanel();
+        if (typeof closeAccountModal === 'function') closeAccountModal();
       } catch(e) { if(errEl){errEl.textContent='Incorrect email or password.';errEl.style.display='block';} }
     };
 
@@ -137,7 +137,7 @@
       if (pass.length < 6) { if(errEl){errEl.textContent='Password must be at least 6 characters.';errEl.style.display='block';} return; }
       try {
         await createUserWithEmailAndPassword(auth, email, pass);
-        if (typeof _showProfilePanel === 'function') _showProfilePanel();
+        if (typeof closeAccountModal === 'function') closeAccountModal();
       } catch(e) { if(errEl){errEl.textContent=e.code==='auth/email-already-in-use'?'This email is already registered. Try signing in.':e.message;errEl.style.display='block';} }
     };
 
@@ -199,14 +199,6 @@
           fSnap.forEach(d => features.push({ id: d.id, ...d.data() }));
           renderFeatures(features);
         } catch(e) { console.warn('Features load error:', e); }
-
-        // Load events
-        try {
-          const eSnap = await getDocs(query(collection(db, 'events'), orderBy('order')));
-          const events = [];
-          eSnap.forEach(d => events.push({ id: d.id, ...d.data() }));
-          renderEvents(events);
-        } catch(e) { console.warn('Events load error:', e); }
 
         // Load capacity stats
         try {
@@ -2434,7 +2426,7 @@
       </div>
       <ul class="nav-links">
         <li><a class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</a></li>
-        <li><a class="nav-link" data-page="rooms" onclick="navigateTo('rooms')">Accommodation</a></li>
+        <li><a class="nav-link" data-page="rooms" onclick="navigateTo('rooms')">Rooms</a></li>
         <li><a class="nav-link" data-page="events" onclick="navigateTo('events')">Weddings &amp; Events</a></li>
         <li><a class="nav-link" data-page="reviews" onclick="navigateTo('reviews')">Reviews</a></li>
       </ul>
@@ -2549,7 +2541,7 @@
   </div><!-- /page-home -->
 
 
-  <!-- PAGE 2: ACCOMMODATION -->
+  <!-- PAGE 2: ROOMS -->
   <div class="page" id="page-rooms">
     <section class="rooms-section">
       <div class="container">
@@ -2575,17 +2567,6 @@
       </div>
     </section>
 
-    <section class="events-showcase">
-      <div class="container">
-        <div class="events-showcase-header">
-          <h2 class="section-title">Weddings &amp; Events</h2>
-        </div>
-        <div class="events-grid" id="eventsGrid">
-          <!-- Loaded dynamically from Firebase -->
-          <div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-muted);font-style:italic;">Loading events...</div>
-        </div>
-      </div>
-    </section>
   </div><!-- /page-events -->
 
   <!-- PAGE 4: REVIEWS -->
