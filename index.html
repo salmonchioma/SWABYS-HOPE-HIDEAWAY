@@ -200,13 +200,6 @@
           renderFeatures(features);
         } catch(e) { console.warn('Features load error:', e); }
 
-        // Load capacity stats
-        try {
-          const cSnap = await getDocs(query(collection(db, 'capacity_stats'), orderBy('order')));
-          const stats = [];
-          cSnap.forEach(d => stats.push({ id: d.id, ...d.data() }));
-          renderCapacity(stats);
-        } catch(e) { console.warn('Capacity load error:', e); }
 
         // Load rooms
         try {
@@ -224,14 +217,18 @@
         try {
           const pSnap = await getDocs(query(collection(db, 'promotions'), orderBy('createdAt', 'desc')));
           const promos = [];
+          const roomPromos = {};
           const nowStr = window._localToday();
           pSnap.forEach(d => {
             const p = { id: d.id, ...d.data() };
             if (!p.active) return;
             if (p.startDate && p.startDate > nowStr) return;
             if (p.endDate && p.endDate < nowStr) return;
+            if (p.roomId) { roomPromos[p.roomId] = p; return; }
             promos.push(p);
           });
+          window._roomPromos = roomPromos;
+          renderRooms();            // re-draw rooms so discounts show on the room cards
           renderPromoBanner(promos);
         } catch(e) { console.warn('Promos load error:', e); }
 
@@ -394,16 +391,6 @@
       grid.classList.add('in-view');
     }
 
-    function renderCapacity(stats) {
-      const grid = document.getElementById('capacityGrid');
-      if (!grid) return;
-      if (stats.length === 0) return;
-      grid.innerHTML = stats.map(s => `
-        <div class="capacity-stat">
-          <div class="capacity-stat-number">${s.value}</div>
-          <div class="capacity-stat-label">${s.label}</div>
-        </div>`).join('');
-    }
   </script>
 
   <style>
@@ -1314,6 +1301,9 @@
     .room-card-price { text-align: right; }
     .room-card-price .price { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 600; color: var(--copper); }
     .room-card-price .per-night { font-size: var(--text-xs); color: var(--text-muted); }
+
+    .room-card-price .price-was { font-size: var(--text-sm); color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+    .price-promo-tag { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: var(--copper-light); color: var(--brand-green); font-size: var(--text-xs); font-weight: 600; line-height: 1.5; }
     .room-card-desc { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.7; margin-bottom: var(--space-lg); }
     .room-amenities { display: flex; flex-wrap: wrap; gap: var(--space-md); padding: var(--space-lg) 0; border-top: 1px solid rgba(248,196,76,0.12); border-bottom: 1px solid rgba(248,196,76,0.12); margin-bottom: var(--space-lg); }
     .amenity { display: flex; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--text-secondary); font-weight: 500; }
@@ -3198,7 +3188,7 @@ if (!window._localToday) {
             <div class="room-card-body">
               <div class="room-card-header">
                 <h3 class="room-card-name">${room.name}</h3>
-                <div class="room-card-price"><span class="price">USD $${room.price}</span><span class="per-night"> / night</span></div>
+                <div class="room-card-price">${roomPriceHtml(room)}</div>
               </div>
               <p class="room-card-desc">${room.description}</p>
               <div class="room-card-capacity" style="display:flex;align-items:center;gap:6px;font-size:var(--text-xs);color:var(--text-muted);margin-bottom:var(--space-sm);">
@@ -3216,6 +3206,29 @@ if (!window._localToday) {
       // Track carousel positions
       window._carouselIdx = {};
       rooms.forEach(r => { window._carouselIdx[r.id] = 0; });
+    }
+
+    /* Room-specific discount: usual price crossed out, new price beside it */
+    function roomPromoFor(room) {
+      const p = (window._roomPromos || {})[room.id];
+      if (!p || p.active === false) return null;
+      const today = window._localToday();
+      if (p.startDate && p.startDate > today) return null;
+      if (p.endDate && p.endDate < today) return null;
+      return p;
+    }
+    function roomPriceHtml(room) {
+      const p = roomPromoFor(room);
+      const plain = `<span class="price">USD $${room.price}</span><span class="per-night"> / night</span>`;
+      if (!p) return plain;
+      if (p.discountType === 'percent') {
+        const now = Math.round(room.price * (100 - p.discountValue)) / 100;
+        const fmt = n => Number.isInteger(n) ? n : n.toFixed(2);
+        return `<span class="price-was">USD $${room.price}</span><br><span class="price">USD $${fmt(now)}</span><span class="per-night"> / night</span>
+          <div class="price-promo-tag">${p.title || 'Special offer'} · ${p.discountValue}% off</div>`;
+      }
+      // fixed amount comes off the whole stay (matches how the booking total is calculated)
+      return `${plain}<div class="price-promo-tag">${p.title || 'Special offer'} · USD $${p.discountValue} off your stay</div>`;
     }
 
     function slideRoom(roomId, dir, total) {
@@ -3274,9 +3287,10 @@ if (!window._localToday) {
       const room = (window._roomsData || []).find(r => r.id === roomId);
       if (!room) return;
 
-      // Discount applies ONLY if the guest pressed a promo banner, and that promo is still valid today
+      // Discount applies if this room has a live promotion, or the guest pressed a promo banner that is still valid today
       _bookingDiscount = null;
-      const cp = window._claimedPromo;
+      const roomPromo = roomPromoFor(room);   // a discount attached to this room applies automatically
+      const cp = roomPromo || window._claimedPromo;
       if (cp) {
         const today = window._localToday();
         const stillValid = cp.active !== false &&

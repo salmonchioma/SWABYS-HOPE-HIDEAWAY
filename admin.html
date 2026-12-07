@@ -95,16 +95,17 @@
   </script>
 
   <style>
-/* Swaby's Hope Hideaway — Admin · charcoal + gold + crimson (matches the public site) · Playfair Display + DM Sans */
+/* Swaby's Hope Hideaway — Admin · white + yellow + green (matches the public site) · Playfair Display + DM Sans */
 :root{
-  --bg:#2A2D35;--side:#22252C;--panel:#323640;--panel-2:#3A3F4B;
-  --line:rgba(232,226,216,.10);--line-gold:rgba(248,196,76,.30);
-  --gold:#F8C44C;--gold-bright:#FBD780;--gold-deep:#D6A01E;--gold-soft:rgba(248,196,76,.14);--gold-faint:rgba(248,196,76,.06);
-  --crimson:#D4145A;--crimson-soft:rgba(212,20,90,.14);--orange:#E8730C;
-  --text:#F5F0EA;--text-2:#C4C9D2;--text-dim:#9097A4;
-  --danger:#F0788A;--danger-soft:rgba(240,120,138,.12);--success:#7DBF8E;--success-soft:rgba(125,191,142,.1);--warning:#E2A04B;--warning-soft:rgba(226,160,75,.1);
-  --noir:var(--bg);--noir-soft:var(--side);--surface:var(--panel);--surface-2:var(--panel-2);--card:var(--panel);--card-hover:rgba(248,196,76,.05);
-  --border:var(--line);--border-copper:var(--line-gold);--copper:var(--gold);--copper-light:var(--gold-bright);--copper-deep:var(--gold-deep);--copper-shine:var(--gold-bright);--copper-soft:var(--gold-soft);--copper-faint:var(--gold-faint);
+  --green:#153C06;--green-mid:#2F6B1A;
+  --bg:#FAF8F5;--side:#153C06;--panel:#FFFFFF;--panel-2:#F5F0EA;
+  --line:rgba(21,60,6,.12);--line-gold:rgba(214,160,30,.45);
+  --gold:#F8C44C;--gold-bright:#7A5A0A;--gold-deep:#D6A01E;--gold-soft:rgba(248,196,76,.22);--gold-faint:rgba(248,196,76,.10);
+  --crimson:#153C06;--crimson-soft:rgba(21,60,6,.10);--orange:#2F6B1A;
+  --text:#153C06;--text-2:#3F4A3A;--text-dim:#6B7280;
+  --danger:#B3261E;--danger-soft:rgba(179,38,30,.08);--success:#2E7D32;--success-soft:rgba(46,125,50,.12);--warning:#9A6A12;--warning-soft:rgba(248,196,76,.22);
+  --noir:var(--bg);--noir-soft:var(--side);--surface:var(--panel);--surface-2:var(--panel-2);--card:var(--panel);--card-hover:rgba(248,196,76,.12);
+  --border:var(--line);--border-copper:var(--line-gold);--copper:var(--gold);--copper-light:var(--gold-bright);--copper-deep:var(--gold-deep);--copper-shine:var(--gold-deep);--copper-soft:var(--gold-soft);--copper-faint:var(--gold-faint);
   --ease:cubic-bezier(.16,1,.3,1);--nav-h:60px;--side-w:264px;--serif:'Playfair Display',Georgia,serif;
 }
 body::before{content:'';position:fixed;top:0;left:0;right:0;height:3px;z-index:100000;background:linear-gradient(90deg,var(--crimson),var(--orange),var(--gold))}
@@ -116,6 +117,28 @@ body{font-family:'DM Sans',system-ui,sans-serif;font-size:.9rem;background:var(-
 img{display:block;max-width:100%}button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}input,textarea,select{font:inherit}a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ── light theme overrides (white / yellow / green) ── */
+.drawer,.topbar{--text:#FAF8F5;--text-2:#DCE6D6;--text-dim:#A9BFA0;--gold-bright:#FBD780;--line:rgba(250,248,245,.16);--line-gold:rgba(248,196,76,.40);--gold-soft:rgba(248,196,76,.20);--gold-faint:rgba(248,196,76,.10);--danger:#FFB4AB;--danger-soft:rgba(255,180,171,.14)}
+.drawer{color:var(--text)}
+.nav-badge{color:var(--green)}
+.topbar{background:rgba(21,60,6,.96);color:#FAF8F5}
+.btn-copper,.req-chip.active{color:var(--green)}
+.btn-copper{box-shadow:0 1px 0 rgba(21,60,6,.12)}
+.btn-danger{border-color:rgba(179,38,30,.35)}
+.panel,.item-card,.stat-card,.ledger,.bookings-wrap,.booking-card,.req-card,.promo-card{box-shadow:0 1px 2px rgba(21,60,6,.05)}
+.st-inprogress{background:rgba(47,107,26,.10);color:#2F6B1A}
+.pending-pill{border-color:rgba(214,160,30,.5)}
+.drawer-scrim{background:rgba(21,60,6,.45)}
+.drawer.show{box-shadow:12px 0 48px rgba(21,60,6,.35)}
+.modal-overlay{background:rgba(21,60,6,.55)}
+.modal{box-shadow:0 32px 80px rgba(21,60,6,.30)}
+.modal-footer{background:rgba(21,60,6,.04)}
+.row-side,.stat-card-value,.promo-card-discount{color:var(--green)}
+.chip,.addon-tag,.req-source{color:var(--green)}
+.toast{background:var(--green);color:#FAF8F5;border-color:var(--gold)}
+.hamburger span{background:#FAF8F5}.hamburger{border-color:rgba(248,196,76,.5)}
+.topbar-page-label{color:#A9BFA0}
 
 /* access overlay */
 .access{position:fixed;inset:0;z-index:99999;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center}
@@ -141,7 +164,7 @@ img{display:block;max-width:100%}button{font:inherit;cursor:pointer;border:none;
 .nav-link:hover{background:var(--gold-faint);color:var(--text)}
 .nav-link.active{background:var(--gold-soft);color:var(--gold-bright)}
 .nav-link.active::before{content:'';position:absolute;left:0;top:25%;bottom:25%;width:2px;border-radius:2px;background:var(--gold)}
-.nav-badge{display:none;margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--gold);color:#2A2D35;font-size:.68rem;font-weight:700;align-items:center;justify-content:center}
+.nav-badge{display:none;margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--gold);color:#153C06;font-size:.68rem;font-weight:700;align-items:center;justify-content:center}
 .drawer-foot{margin-top:auto;padding-top:1.25rem}
 .who{display:flex;align-items:center;gap:.65rem;padding:.75rem .5rem;border-top:1px solid var(--line)}
 .avatar{width:34px;height:34px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--line-gold);color:var(--gold-bright);display:flex;align-items:center;justify-content:center;font-family:var(--serif);flex-shrink:0}
@@ -179,14 +202,14 @@ img{display:block;max-width:100%}button{font:inherit;cursor:pointer;border:none;
 /* buttons + forms */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.6rem 1.15rem;border-radius:6px;font-size:.82rem;font-weight:600;letter-spacing:.01em;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease)}
 .btn:disabled{opacity:.55;cursor:default}
-.btn-copper{background:var(--gold);color:#2A2D35}.btn-copper:hover:not(:disabled){background:var(--gold-bright)}
+.btn-copper{background:var(--gold);color:#153C06}.btn-copper:hover:not(:disabled){background:var(--gold-bright)}
 .btn-outline{border-color:var(--line-gold);color:var(--text-2)}.btn-outline:hover{border-color:var(--gold);color:var(--gold-bright)}
 .btn-danger{color:var(--danger);border-color:rgba(224,122,112,.3)}.btn-danger:hover{background:var(--danger-soft)}
 .btn-sm{padding:.38rem .8rem;font-size:.75rem}
 .form-group{margin-bottom:1.1rem}
 .form-label{display:block;font-size:.78rem;font-weight:500;color:var(--text-2);margin-bottom:.4rem}
-.form-input,.form-textarea,.form-select{width:100%;padding:.62rem .85rem;background:rgba(255,255,255,.025);border:1px solid var(--line-gold);border-radius:6px;font-size:.88rem;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}
-.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,97,.14)}
+.form-input,.form-textarea,.form-select{width:100%;padding:.62rem .85rem;background:#fff;border:1px solid var(--line-gold);border-radius:6px;font-size:.88rem;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(248,196,76,.35)}
 .form-input::placeholder,.form-textarea::placeholder{color:var(--text-dim)}
 .form-textarea{min-height:80px;resize:vertical}
 .form-select,select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C9A961' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:36px}
@@ -267,7 +290,7 @@ select option{background:var(--panel);color:var(--text)}
 .req-toolbar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
 .req-chip{padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line-gold);font-size:.78rem;font-weight:600;color:var(--text-2);white-space:nowrap;transition:all .2s}
 .req-chip:hover{border-color:var(--gold);color:var(--gold-bright)}
-.req-chip.active{background:var(--gold);color:#2A2D35;border-color:var(--gold)}
+.req-chip.active{background:var(--gold);color:#153C06;border-color:var(--gold)}
 .req-chip .cnt{margin-left:6px;opacity:.7;font-size:.72rem}
 .req-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));align-items:start}
 .req-card{border:1px solid var(--line);border-left:2px solid var(--gold);border-radius:10px;background:var(--panel);padding:1.1rem;display:flex;flex-direction:column;min-width:0}
@@ -296,7 +319,7 @@ select option{background:var(--panel);color:var(--text)}
 .modal-close{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font-size:16px;color:var(--text-2);display:flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0}
 .modal-close:hover{border-color:var(--danger);color:var(--danger)}
 .modal-body{padding:1.5rem}
-.modal-footer{padding:1rem 1.5rem;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:.625rem;background:rgba(0,0,0,.18)}
+.modal-footer{padding:1rem 1.5rem;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:.625rem;background:rgba(21,60,6,.04)}
 .empty-state{text-align:center;padding:3rem 1.5rem;color:var(--text-dim);font-size:.88rem}
 
 /* promotions */
@@ -324,7 +347,7 @@ select option{background:var(--panel);color:var(--text)}
 /* drag lists + galleries */
 .drag-list{display:flex;flex-direction:column;gap:.625rem}
 .drag-item,.multi-img-item{display:flex;align-items:center;gap:.75rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.7rem 1rem;cursor:grab;user-select:none;transition:border-color .2s,opacity .2s}
-.multi-img-item{background:rgba(255,255,255,.025);padding:.5rem .65rem;border-radius:6px}
+.multi-img-item{background:rgba(21,60,6,.05);padding:.5rem .65rem;border-radius:6px}
 .drag-item:hover,.multi-img-item:hover{border-color:var(--line-gold)}
 .dragging{opacity:.4;cursor:grabbing}.drag-over{border-color:var(--gold)!important;box-shadow:0 0 0 2px rgba(201,169,97,.25)}
 .drag-handle{color:var(--text-dim);flex-shrink:0;display:flex;flex-direction:column;gap:3px;padding:2px}.drag-handle span{display:block;width:16px;height:2px;background:currentColor;border-radius:1px}
@@ -340,7 +363,7 @@ select option{background:var(--panel);color:var(--text)}
 .admin-slide-preview{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--side)}
 .admin-slide-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.admin-slide-preview img.active{opacity:1}
 .admin-slide-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:5px}
-.admin-slide-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer}.admin-slide-dot.active{background:var(--gold)}
+.admin-slide-dot{width:6px;height:6px;border-radius:50%;background:rgba(21,60,6,.25);cursor:pointer}.admin-slide-dot.active{background:var(--gold)}
 
 /* toast */
 .toast{position:fixed;bottom:1.5rem;right:1.5rem;left:auto;max-width:calc(100vw - 2rem);background:var(--panel-2);color:var(--text);border:1px solid var(--line-gold);border-left:3px solid var(--gold);padding:.75rem 1.25rem;border-radius:8px;font-size:.84rem;box-shadow:0 12px 32px rgba(0,0,0,.5);z-index:9999;opacity:0;transform:translateY(12px);transition:all .3s var(--ease);pointer-events:none}
@@ -389,8 +412,6 @@ select option{background:var(--panel);color:var(--text)}
     <div class="drawer-section-label">Website content</div>
     <button class="nav-link" data-tab="features" onclick="switchTab('features');closeDrawer()">Feature cards</button>
     <button class="nav-link" data-tab="rooms" onclick="switchTab('rooms');closeDrawer()">Rooms</button>
-    <button class="nav-link" data-tab="capacity" onclick="switchTab('capacity');closeDrawer()">Capacity stats</button>
-    <button class="nav-link" data-tab="pageimages" onclick="switchTab('pageimages');closeDrawer()">Page images</button>
   </div>
   <div class="nav-group">
     <div class="drawer-section-label">Administration</div>
@@ -437,17 +458,13 @@ select option{background:var(--panel);color:var(--text)}
     <!-- TEAM -->
     <div class="dash-section" id="tab-team">
       <div class="section-header">
-        <div><h2 class="section-title">Team</h2><p class="section-sub">Give staff access to day-to-day work. Website content and promotions stay with the owner.</p></div>
+        <div><h2 class="section-title">Team</h2><p class="section-sub">New admins can manage bookings and service requests. Website content and promotions stay with the owner.</p></div>
       </div>
       <div class="team-grid">
         <div class="panel">
           <h3 class="panel-title">Add an admin</h3>
           <div class="form-group"><label class="form-label" for="teamEmail">Email address</label><input type="email" class="form-input" id="teamEmail" placeholder="name@example.com" autocomplete="off" /></div>
-          <label class="form-label">Can manage</label>
-          <label class="check"><input type="checkbox" id="tPermBookings" checked /> Bookings</label>
-          <label class="check"><input type="checkbox" id="tPermRequests" checked /> Service requests</label>
-          <button class="btn btn-copper" style="width:100%;margin-top:.5rem;" onclick="addAdmin()">Add admin</button>
-          <p class="note">They sign in on the website with this email, then open <code id="teamLink"></code>. Their email must be verified (Google sign-in always is).</p>
+          <button class="btn btn-copper" style="width:100%;margin-top:.75rem;" onclick="addAdmin()">Add admin</button>
         </div>
         <div class="panel"><h3 class="panel-title">Current team</h3><div id="teamList"></div></div>
       </div>
@@ -482,62 +499,7 @@ select option{background:var(--panel);color:var(--text)}
     </div>
 
     <!-- EVENTS -->
-<!-- CAPACITY -->
-    <div class="dash-section" id="tab-capacity">
-      <div class="section-header">
-        <div>
-          <div class="section-eyebrow">Venue</div>
-          <h2 class="section-title">Capacity Stats</h2>
-        </div>
-        <button class="btn btn-copper" onclick="openCapacityModal()">Add Stat</button>
-      </div>
-      <div class="items-grid" id="capacityList"></div>
-    </div>
-
-    <!-- PAGE IMAGES -->
-    <div class="dash-section" id="tab-pageimages">
-      <div class="section-header">
-        <div>
-          <div class="section-eyebrow">Accommodation Page</div>
-          <h2 class="section-title">Page Images</h2>
-        </div>
-      </div>
-      <div style="max-width:560px;">
-        <div style="background:var(--card);border:1px solid var(--border-copper);border-radius:10px;padding:1.5rem;">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;color:var(--text);margin-bottom:0.25rem;">Accommodation Hero Image</div>
-          <div style="font-size:0.75rem;color:var(--text-dim);margin-bottom:1.25rem;letter-spacing:0.03em;">The background image shown behind "Our Boutique Rooms / Every room tells a story…"</div>
-          <div id="roomsHeroCurrentWrap" style="margin-bottom:1rem;display:none;">
-            <div style="font-size:0.7rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem;">Current Image</div>
-            <img id="roomsHeroCurrent" src="" style="width:100%;height:160px;object-fit:cover;border-radius:6px;border:1px solid var(--border);" />
-          </div>
-          <div class="img-upload-zone" onclick="this.querySelector('input').click()" id="roomsHeroUploadZone">
-            <input type="file" accept="image/*" id="roomsHeroFile" onchange="previewRoomsHero(this)" />
-            <div class="label"><strong>Click to upload</strong> or drag an image here</div>
-            <img class="img-preview" id="roomsHeroFilePreview" style="display:none;" />
-            <div class="progress-bar" id="roomsHeroProgress" style="display:none;"><div class="progress-bar-fill" id="roomsHeroFill"></div></div>
-          </div>
-          <button class="btn btn-copper" style="margin-top:1rem;width:100%;justify-content:center;" onclick="saveRoomsHero()">Save Image</button>
-        </div>
-
-        <div style="background:var(--card);border:1px solid var(--border-copper);border-radius:10px;padding:1.5rem;margin-top:1.5rem;">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;color:var(--text);margin-bottom:0.25rem;">Weddings &amp; Events Hero Image</div>
-          <div style="font-size:0.75rem;color:var(--text-dim);margin-bottom:1.25rem;letter-spacing:0.03em;">The background image shown behind "Weddings &amp; Events / Where milestone moments meet the magic…"</div>
-          <div id="eventsHeroCurrentWrap" style="margin-bottom:1rem;display:none;">
-            <div style="font-size:0.7rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem;">Current Image</div>
-            <img id="eventsHeroCurrent" src="" style="width:100%;height:160px;object-fit:cover;border-radius:6px;border:1px solid var(--border);" />
-          </div>
-          <div class="img-upload-zone" onclick="this.querySelector('input').click()">
-            <input type="file" accept="image/*" id="eventsHeroFile" onchange="previewEventsHero(this)" />
-            <div class="label"><strong>Click to upload</strong> or drag an image here</div>
-            <img class="img-preview" id="eventsHeroFilePreview" style="display:none;" />
-            <div class="progress-bar" id="eventsHeroProgress" style="display:none;"><div class="progress-bar-fill" id="eventsHeroFill"></div></div>
-          </div>
-          <button class="btn btn-copper" id="eventsHeroSaveBtn" style="margin-top:1rem;width:100%;justify-content:center;" onclick="saveEventsHero()">Save Image</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- BOOKINGS -->
+<!-- BOOKINGS -->
     <div class="dash-section active" id="tab-bookings">
       <div class="section-header">
         <div>
@@ -581,70 +543,12 @@ select option{background:var(--panel);color:var(--text)}
     <div class="dash-section" id="tab-promotions">
       <div class="section-header">
         <div>
-          <div class="section-eyebrow">Marketing</div>
           <h2 class="section-title">Promotions</h2>
         </div>
       </div>
 
-      <!-- Create Promo Form -->
-      <div style="max-width:640px;">
-        <div style="background:var(--card);border:1px solid var(--border-copper);border-radius:10px;padding:1.75rem;">
-          <div class="section-divider">Create New Promotion</div>
-
-          <div class="form-group">
-            <label class="form-label">Promotion Title</label>
-            <input class="form-input" id="promoTitle" placeholder="e.g. SUMMER ESCAPE DEAL" style="text-transform:uppercase;letter-spacing:0.08em;" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Description — shown on the banner</label>
-            <textarea class="form-textarea" id="promoDesc" placeholder="e.g. Book any room this weekend and get 15% off your stay. Use code at checkout."></textarea>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Discount Type</label>
-            <div class="promo-type-row">
-              <div class="promo-type-opt selected" id="promoTypePercent" onclick="setPromoDiscountType('percent')">% Percentage Off</div>
-              <div class="promo-type-opt" id="promoTypeFixed" onclick="setPromoDiscountType('fixed')">$ Fixed Amount Off</div>
-            </div>
-            <input type="hidden" id="promoDiscountType" value="percent" />
-            <label class="form-label" id="promoDiscountLabel">Discount Percentage (%)</label>
-            <input type="number" class="form-input" id="promoDiscountValue" placeholder="e.g. 15" min="1" />
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label">Start Date (optional)</label>
-              <input type="date" class="form-input" id="promoStartDate" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">End Date (optional)</label>
-              <input type="date" class="form-input" id="promoEndDate" />
-            </div>
-          </div>
-
-          <div class="toggle-row">
-            <label class="toggle-switch">
-              <input type="checkbox" id="promoShowBookBtn" checked />
-              <span class="toggle-slider"></span>
-            </label>
-            <div>
-              <div style="font-size:0.75rem;font-weight:600;color:var(--text);margin-bottom:2px;">Show "Book Now" button on banner</div>
-              <div style="font-size:0.7rem;color:var(--text-dim);">Guests can tap it to go straight to the booking form</div>
-            </div>
-          </div>
-
-          <button class="btn btn-copper" style="width:100%;justify-content:center;padding:0.75rem;" onclick="createPromotion()">Post Promotion</button>
-          <p id="promoFormMsg" style="text-align:center;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:0.875rem;margin-top:0.75rem;display:none;"></p>
-        </div>
-
-        <!-- Active Promotions List -->
-        <div style="margin-top:2rem;">
-          <div class="section-divider">Your Promotions</div>
-          <div id="promoAdminList">
-            <div class="empty-state">Loading promotions…</div>
-          </div>
-        </div>
-      </div>
+      <p class="section-sub" style="margin:-.75rem 0 1.5rem;max-width:640px;">Attach a discount to a room. Guests see the usual price crossed out with the new price beside it on that room. Switch it off any time without losing the details.</p>
+      <div id="promoAdminList"><div class="empty-state">Loading rooms…</div></div>
     </div>
 
   </main>
@@ -694,8 +598,6 @@ const TAB_LABELS = {
   features: 'Feature Cards',
   rooms: 'Rooms',
   events: 'Events',
-  capacity: 'Capacity Stats',
-  pageimages: 'Page Images',
   promotions: 'Promotions',
   bookings: 'Bookings',
   requests: 'Service Requests'
@@ -781,7 +683,7 @@ function gv(id) { return document.getElementById(id)?.value?.trim() || ''; }
 /* ── Load all ───────────────────────────── */
 async function loadAllData() {
   const o = window._role === 'owner', p = window._perms || {}, jobs = [];
-  if (o) jobs.push(loadFeatures(), loadRooms(), loadCapacity(), loadTeam());
+  if (o) jobs.push(loadFeatures(), loadRooms(), loadTeam());
   if (o || p.bookings) jobs.push(loadBookings());
   if (o || p.requests) jobs.push(loadServiceRequests());
   await Promise.all(jobs);
@@ -1050,7 +952,7 @@ async function loadRooms() {
       <div class="drag-handle">
         <span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
-      ${thumb ? `<img class="drag-item-img" src="${thumb}" />` : '<div class="drag-item-img" style="background:rgba(255,255,255,0.05);border-radius:5px;"></div>'}
+      ${thumb ? `<img class="drag-item-img" src="${thumb}" />` : '<div class="drag-item-img" style="background:rgba(21,60,6,.05);border-radius:5px;"></div>'}
       <div class="drag-item-body">
         <div class="drag-item-title">${r.name}</div>
         <div class="drag-item-meta">$${r.price}/night${r.badge ? ' · ' + r.badge : ''} · ${(r.maxAdults||1)} adult${(r.maxAdults||1)!==1?'s':''}${r.maxChildren ? ' + ' + r.maxChildren + ' child' + (r.maxChildren!==1?'ren':'') : ''} max${amenityIcons ? '<br><span style="display:inline-flex;gap:5px;margin-top:3px;flex-wrap:wrap;">' + amenityIcons + '</span>' : ''}</div>
@@ -1137,7 +1039,7 @@ const ROOM_AMENITIES = [
 function amenityCheckboxesHtml(selected = []) {
   return `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:0.5rem;margin-top:0.25rem;">
     ${ROOM_AMENITIES.map(a => `
-      <label style="display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0.625rem;background:rgba(255,255,255,0.03);border:1px solid var(--border-copper);border-radius:5px;cursor:pointer;font-size:0.78rem;color:var(--text-2);transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border-copper)'">
+      <label style="display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0.625rem;background:rgba(21,60,6,.05);border:1px solid var(--border-copper);border-radius:5px;cursor:pointer;font-size:0.78rem;color:var(--text-2);transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border-copper)'">
         <input type="checkbox" data-amenity="${a.key}" style="accent-color:var(--copper);width:14px;height:14px;flex-shrink:0;" ${selected.includes(a.key) ? 'checked' : ''} />
         <span style="color:var(--copper-shine);flex-shrink:0;">${a.icon}</span>
         <span>${a.label}</span>
@@ -1469,44 +1371,6 @@ async function saveEventBatch() {
   }
 }
 
-/* ── Capacity Stats ─────────────────────── */
-async function loadCapacity() {
-  const { db, collection, getDocs, query, orderBy } = window._fb;
-  const snap = await getDocs(query(collection(db, 'capacity_stats'), orderBy('order')));
-  const items = []; snap.forEach(d => items.push({ id: d.id, ...d.data() }));
-  const el = document.getElementById('capacityList');
-  if (items.length === 0) { el.innerHTML = '<div class="empty-state">No capacity stats yet</div>'; return; }
-  el.innerHTML = items.map(s => `
-    <div class="stat-card">
-      <div class="stat-card-value">${s.value}</div>
-      <div class="stat-card-label">${s.label}</div>
-      <div class="stat-card-actions">
-        <button class="btn btn-outline btn-sm" onclick="openCapacityModal('${s.id}')">Edit</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteItem('capacity_stats','${s.id}')">Delete</button>
-      </div>
-    </div>`).join('');
-}
-
-function openCapacityModal(editId) {
-  openModal(editId ? 'Edit Stat' : 'Add Stat');
-  document.getElementById('modalBody').innerHTML = `
-    <div class="form-row">
-      <div class="form-group"><label class="form-label">Value</label><input class="form-input" id="mValue" placeholder="e.g. 200" /></div>
-      <div class="form-group"><label class="form-label">Label</label><input class="form-input" id="mLabel" placeholder="e.g. Max Guests" /></div>
-    </div>
-    <div class="form-group"><label class="form-label">Display Order</label><input type="number" class="form-input" id="mOrder" value="0" min="0" /></div>`;
-  document.getElementById('modalFooter').innerHTML = `
-    <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
-    <button class="btn btn-copper" onclick="saveCapacity('${editId||''}')">Save</button>`;
-  if (editId) loadEditData('capacity_stats', editId, ['mValue:value','mLabel:label','mOrder:order']);
-}
-
-async function saveCapacity(editId) {
-  const data = { value: gv('mValue'), label: gv('mLabel'), order: parseInt(gv('mOrder')) || 0 };
-  if (!data.value || !data.label) { alert('Value and label are required.'); return; }
-  await saveItem('capacity_stats', editId, data);
-  closeModal(); await loadCapacity(); showToast('Stat saved');
-}
 
 /* ── Bookings ───────────────────────────── */
 /* Original date the booking was made (read-only — never edited anywhere). */
@@ -2026,9 +1890,9 @@ function renderEditCalendar() {
   function isBooked(ds) { return _editBookedRanges.some(r => ds >= r.checkIn && ds < r.checkOut); }
 
   let html = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.625rem;">
-    <button onclick="editCalNav(-1)" ${atCurrent?'disabled style="opacity:0.25;cursor:default;width:28px;height:28px;border-radius:5px;border:1px solid var(--border-copper);background:rgba(255,255,255,0.04);font-size:1rem;color:var(--text-dim);"':'style="width:28px;height:28px;border-radius:5px;border:1px solid var(--border-copper);background:rgba(255,255,255,0.04);cursor:pointer;color:var(--copper-shine);font-size:1rem;"'}>&#8249;</button>
+    <button onclick="editCalNav(-1)" ${atCurrent?'disabled style="opacity:0.25;cursor:default;width:28px;height:28px;border-radius:5px;border:1px solid var(--border-copper);background:rgba(21,60,6,.05);font-size:1rem;color:var(--text-dim);"':'style="width:28px;height:28px;border-radius:5px;border:1px solid var(--border-copper);background:rgba(21,60,6,.05);cursor:pointer;color:var(--copper-shine);font-size:1rem;"'}>&#8249;</button>
     <div style="font-size:0.8rem;font-weight:700;color:var(--text);letter-spacing:0.03em;">${monthName}</div>
-    <button onclick="editCalNav(1)" style="width:28px;height:28px;border-radius:5px;border:1px solid var(--border-copper);background:rgba(255,255,255,0.04);cursor:pointer;color:var(--copper-shine);font-size:1rem;">&#8250;</button>
+    <button onclick="editCalNav(1)" style="width:28px;height:28px;border-radius:5px;border:1px solid var(--border-copper);background:rgba(21,60,6,.05);cursor:pointer;color:var(--copper-shine);font-size:1rem;">&#8250;</button>
   </div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;">`;
   ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d => { html += `<div style="text-align:center;font-size:0.6rem;font-weight:700;color:var(--text-dim);padding:4px 0;text-transform:uppercase;letter-spacing:0.06em;">${d}</div>`; });
   for (let i = 0; i < firstDay; i++) html += '<div></div>';
@@ -2041,7 +1905,7 @@ function renderEditCalendar() {
     if (isPast || booked) {
       html += `<div style="text-align:center;padding:6px 2px;font-size:0.75rem;border-radius:5px;color:var(--text-dim);text-decoration:line-through;cursor:not-allowed;user-select:none;" title="${booked?'Booked':''}">${d}</div>`;
     } else if (isCi || isCo) {
-      html += `<div onclick="editCalSelectDate('${ds}')" style="text-align:center;padding:6px 2px;font-size:0.75rem;border-radius:5px;background:var(--gold);color:#2A2D35;font-weight:700;cursor:pointer;user-select:none;">${d}</div>`;
+      html += `<div onclick="editCalSelectDate('${ds}')" style="text-align:center;padding:6px 2px;font-size:0.75rem;border-radius:5px;background:var(--gold);color:#153C06;font-weight:700;cursor:pointer;user-select:none;">${d}</div>`;
     } else if (inRange) {
       html += `<div onclick="editCalSelectDate('${ds}')" style="text-align:center;padding:6px 2px;font-size:0.75rem;border-radius:5px;background:rgba(201,169,97,0.2);color:var(--gold-bright);font-weight:600;cursor:pointer;user-select:none;">${d}</div>`;
     } else {
@@ -2052,7 +1916,7 @@ function renderEditCalendar() {
   html += `</div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.75rem;flex-wrap:wrap;gap:0.5rem;">
     <div style="display:flex;gap:1rem;font-size:0.65rem;color:var(--text-dim);">
       <span style="display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:10px;height:10px;background:rgba(201,169,97,0.12);border:1px solid rgba(201,169,97,0.3);border-radius:2px;"></span>Available</span>
-      <span style="display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:10px;height:10px;background:rgba(255,255,255,0.05);border-radius:2px;"></span>Unavailable</span>
+      <span style="display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:10px;height:10px;background:rgba(21,60,6,.05);border-radius:2px;"></span>Unavailable</span>
       ${ciVal?`<span style="display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:10px;height:10px;background:var(--gold);border-radius:2px;"></span>Selected</span>`:''}
     </div>
     <span style="font-size:0.65rem;color:var(--copper-shine);font-style:italic;">${instruction}</span>
@@ -2127,250 +1991,130 @@ async function saveEditedDates() {
   }
 }
 
-/* ── Promotions ─────────────────────────── */
-function setPromoDiscountType(type) {
-  document.getElementById('promoDiscountType').value = type;
-  const lbl = document.getElementById('promoDiscountLabel');
-  const inp = document.getElementById('promoDiscountValue');
-  if (type === 'percent') {
-    lbl.textContent = 'Discount Percentage (%)';
-    inp.placeholder = 'e.g. 15'; inp.max = 100;
-    document.getElementById('promoTypePercent').classList.add('selected');
-    document.getElementById('promoTypeFixed').classList.remove('selected');
-  } else {
-    lbl.textContent = 'Fixed Amount Off (USD $)';
-    inp.placeholder = 'e.g. 50'; inp.removeAttribute('max');
-    document.getElementById('promoTypeFixed').classList.add('selected');
-    document.getElementById('promoTypePercent').classList.remove('selected');
-  }
+/* ── Promotions (one discount per room) ───── */
+/* Stored in the `promotions` collection with doc id room_<roomId> and a roomId field,
+   so the booking server can still look the discount up by promoId. */
+let _promoRooms = [], _roomPromos = {};
+const _usd = n => '$' + (Math.round(Number(n) * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+function _promoLabel(p) { return p.discountType === 'percent' ? p.discountValue + '% off' : _usd(p.discountValue) + ' off the stay'; }
+function _promoState(p) {
+  const today = window._localToday();
+  if (!p.active) return { cls: 'paused', label: 'Off' };
+  if (p.endDate && p.endDate < today) return { cls: 'expired', label: 'Ended' };
+  if (p.startDate && p.startDate > today) return { cls: 'scheduled', label: 'Scheduled' };
+  return { cls: 'live', label: 'Live' };
 }
-
-async function createPromotion() {
-  const title = (document.getElementById('promoTitle').value || '').trim().toUpperCase();
-  const description = (document.getElementById('promoDesc').value || '').trim();
-  const discountType = document.getElementById('promoDiscountType').value;
-  const discountValue = parseFloat(document.getElementById('promoDiscountValue').value);
-  const startDate = document.getElementById('promoStartDate').value || null;
-  const endDate = document.getElementById('promoEndDate').value || null;
-  const showBookBtn = document.getElementById('promoShowBookBtn').checked;
-  const msgEl = document.getElementById('promoFormMsg');
-  msgEl.style.display = 'none';
-
-  if (!title) { msgEl.textContent = 'Please enter a promotion title.'; msgEl.style.color = 'var(--danger)'; msgEl.style.display = 'block'; return; }
-  if (!description) { msgEl.textContent = 'Please enter a description.'; msgEl.style.color = 'var(--danger)'; msgEl.style.display = 'block'; return; }
-  if (!discountValue || discountValue <= 0) { msgEl.textContent = 'Please enter a valid discount value.'; msgEl.style.color = 'var(--danger)'; msgEl.style.display = 'block'; return; }
-  if (endDate && startDate && endDate < startDate) { msgEl.textContent = 'End date must be after start date.'; msgEl.style.color = 'var(--danger)'; msgEl.style.display = 'block'; return; }
-
-  const { db, collection, addDoc, serverTimestamp } = window._fb;
-  try {
-    await addDoc(collection(db, 'promotions'), {
-      title, description, discountType, discountValue, startDate, endDate, showBookBtn, active: true,
-      createdAt: serverTimestamp()
-    });
-    // Reset form
-    document.getElementById('promoTitle').value = '';
-    document.getElementById('promoDesc').value = '';
-    document.getElementById('promoDiscountValue').value = '';
-    document.getElementById('promoStartDate').value = '';
-    document.getElementById('promoEndDate').value = '';
-    document.getElementById('promoShowBookBtn').checked = true;
-    setPromoDiscountType('percent');
-    msgEl.textContent = '✓ Promotion is now live on the site.';
-    msgEl.style.color = 'var(--success)'; msgEl.style.display = 'block';
-    setTimeout(() => { msgEl.style.display = 'none'; }, 4000);
-    showToast('Promotion posted!');
-    loadPromotionsAdmin();
-  } catch(e) {
-    msgEl.textContent = 'Failed: ' + e.message; msgEl.style.color = 'var(--danger)'; msgEl.style.display = 'block';
-  }
-}
-
 async function loadPromotionsAdmin() {
-  const container = document.getElementById('promoAdminList');
-  if (!container) return;
-  const { db, collection, getDocs, query, orderBy } = window._fb;
+  const el = document.getElementById('promoAdminList');
+  const { db, collection, getDocs } = window._fb;
   try {
-    const snap = await getDocs(query(collection(db, 'promotions'), orderBy('createdAt', 'desc')));
-    if (snap.empty) {
-      container.innerHTML = '<div class="empty-state">No promotions yet</div>'; return;
-    }
-    const today = window._localToday();
-    container.innerHTML = '';
-    snap.forEach(docSnap => {
-      const p = docSnap.data(); const id = docSnap.id;
-      const discountLabel = p.discountType === 'percent'
-        ? p.discountValue + '% OFF'
-        : '$' + Number(p.discountValue).toLocaleString() + ' OFF';
-      const isExpired = p.endDate && p.endDate < today;
-      const isUpcoming = p.startDate && p.startDate > today;
-      let statusLabel, statusClass;
-      if (isExpired) { statusLabel = 'Expired'; statusClass = 'expired'; }
-      else if (!p.active) { statusLabel = 'Paused'; statusClass = 'paused'; }
-      else if (isUpcoming) { statusLabel = 'Scheduled'; statusClass = 'scheduled'; }
-      else { statusLabel = 'Live'; statusClass = 'live'; }
-
-      let datesHtml = '';
-      if (p.startDate || p.endDate) {
-        const fmt = s => { const [y,m,d] = s.split('-'); return new Date(y,m-1,d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); };
-        datesHtml = `<div class="promo-card-dates">${p.startDate ? 'From ' + fmt(p.startDate) : ''} ${p.endDate ? (p.startDate ? '→ ' : 'Until ') + fmt(p.endDate) : ''}</div>`;
+    const [rs, ps] = await Promise.all([getDocs(collection(db, 'rooms')), getDocs(collection(db, 'promotions'))]);
+    _promoRooms = []; rs.forEach(d => _promoRooms.push({ id: d.id, ...d.data() }));
+    _promoRooms.sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
+    _roomPromos = {}; ps.forEach(d => { const p = { id: d.id, ...d.data() }; if (p.roomId) _roomPromos[p.roomId] = p; });
+    if (!_promoRooms.length) { el.innerHTML = '<div class="empty-state">Add a room first, then you can attach a discount to it.</div>'; return; }
+    el.innerHTML = '<div class="items-grid">' + _promoRooms.map(r => {
+      const p = _roomPromos[r.id];
+      const imgs = Array.isArray(r.images) && r.images.length ? r.images : (r.imageUrl ? [r.imageUrl] : []);
+      const thumb = imgs[0] ? `<div class="item-card-img"><img src="${imgs[0]}" alt="" /></div>` : '';
+      let body;
+      if (!p) {
+        body = `<div class="item-card-meta">No discount on this room.</div>`;
+      } else {
+        const st = _promoState(p);
+        const now = p.discountType === 'percent' ? Math.round(r.price * (100 - p.discountValue)) / 100 : null;
+        body = `<span class="promo-status-badge ${st.cls}">${st.label}</span>
+          <div class="promo-card-discount">${p.title ? p.title + ' · ' : ''}${_promoLabel(p)}${now !== null ? ' → ' + _usd(now) + '/night' : ''}</div>
+          ${p.description ? `<div class="promo-card-desc">${p.description}</div>` : ''}
+          ${(p.startDate || p.endDate) ? `<div class="promo-card-dates">${p.startDate ? 'From ' + p.startDate : ''}${p.startDate && p.endDate ? ' ' : ''}${p.endDate ? (p.startDate ? 'to ' : 'Until ') + p.endDate : ''}</div>` : ''}`;
       }
-
-      const div = document.createElement('div');
-      div.className = 'promo-card' + (isExpired ? ' expired' : '') + (!p.active && !isExpired ? ' paused' : '');
-      div.innerHTML = `
-        <span class="promo-status-badge ${statusClass}">${statusLabel}</span>
-        <div class="promo-card-title">${p.title}</div>
-        <div class="promo-card-discount">${discountLabel} · Book Now: ${p.showBookBtn ? 'On' : 'Off'}</div>
-        <div class="promo-card-desc">${p.description}</div>
-        ${datesHtml}
-        <div class="promo-card-actions">
-          <button class="btn btn-outline btn-sm" onclick="togglePromoActive('${id}',${p.active})">${p.active ? 'Pause' : 'Activate'}</button>
-          <button class="btn btn-danger btn-sm" onclick="deletePromotion('${id}')">Delete</button>
-        </div>`;
-      container.appendChild(div);
+      return `<div class="item-card">${thumb}
+        <div class="item-card-body">
+          <div class="item-card-title">${r.name}</div>
+          <div class="item-card-meta" style="margin-bottom:.6rem;">Usual price ${_usd(r.price)} / night</div>
+          ${body}
+        </div>
+        <div class="item-card-actions" style="align-items:center;">
+          ${p ? `<label class="toggle-switch" title="Turn this discount on or off"><input type="checkbox" ${p.active ? 'checked' : ''} onchange="togglePromoActive('${r.id}',this.checked)" /><span class="toggle-slider"></span></label>` : ''}
+          <button class="btn btn-outline btn-sm" onclick="openPromoModal('${r.id}')">${p ? 'Edit' : 'Add discount'}</button>
+          ${p ? `<button class="btn btn-danger btn-sm" onclick="removeRoomPromo('${r.id}')">Remove</button>` : ''}
+        </div>
+      </div>`;
+    }).join('') + '</div>';
+  } catch (e) { console.error(e); el.innerHTML = '<div class="empty-state">Could not load rooms and discounts.</div>'; }
+}
+function openPromoModal(roomId) {
+  const r = _promoRooms.find(x => x.id === roomId); if (!r) return;
+  const p = _roomPromos[roomId] || {};
+  const type = p.discountType || 'percent';
+  openModal((p.id ? 'Edit discount' : 'Add discount') + ' — ' + r.name);
+  document.getElementById('modalBody').innerHTML = `
+    <div class="form-group"><label class="form-label">Promotion title</label>
+      <input class="form-input" id="pmTitle" placeholder="e.g. Summer escape" value="${(p.title || '').replace(/"/g, '&quot;')}" /></div>
+    <div class="form-group"><label class="form-label">Description (optional)</label>
+      <textarea class="form-textarea" id="pmDesc" placeholder="e.g. Book this weekend and save on your stay.">${p.description || ''}</textarea></div>
+    <div class="form-group"><label class="form-label">Discount type</label>
+      <div class="promo-type-row">
+        <div class="promo-type-opt ${type === 'percent' ? 'selected' : ''}" id="pmTypePercent" onclick="setPromoModalType('percent')">% Percentage off</div>
+        <div class="promo-type-opt ${type === 'fixed' ? 'selected' : ''}" id="pmTypeFixed" onclick="setPromoModalType('fixed')">$ Fixed amount off</div>
+      </div>
+      <input type="hidden" id="pmType" value="${type}" />
+      <label class="form-label" id="pmValueLabel">${type === 'percent' ? 'Discount percentage (%)' : 'Amount off the stay (USD)'}</label>
+      <input type="number" class="form-input" id="pmValue" min="1" placeholder="e.g. 15" value="${p.discountValue || ''}" /></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Start date (optional)</label><input type="date" class="form-input" id="pmStart" value="${p.startDate || ''}" /></div>
+      <div class="form-group"><label class="form-label">End date (optional)</label><input type="date" class="form-input" id="pmEnd" value="${p.endDate || ''}" /></div>
+    </div>
+    <div class="toggle-row" style="margin-bottom:0;">
+      <label class="toggle-switch"><input type="checkbox" id="pmActive" ${p.id ? (p.active ? 'checked' : '') : 'checked'} /><span class="toggle-slider"></span></label>
+      <div><div style="font-size:.8rem;font-weight:600;">Discount is on</div><div style="font-size:.72rem;color:var(--text-dim);">Guests see the new price on this room while it is on.</div></div>
+    </div>`;
+  document.getElementById('modalFooter').innerHTML = `
+    <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-copper" onclick="savePromoDiscount('${roomId}')">Save discount</button>`;
+}
+function setPromoModalType(t) {
+  document.getElementById('pmType').value = t;
+  document.getElementById('pmTypePercent').classList.toggle('selected', t === 'percent');
+  document.getElementById('pmTypeFixed').classList.toggle('selected', t === 'fixed');
+  document.getElementById('pmValueLabel').textContent = t === 'percent' ? 'Discount percentage (%)' : 'Amount off the stay (USD)';
+}
+async function savePromoDiscount(roomId) {
+  const r = _promoRooms.find(x => x.id === roomId); if (!r) return;
+  const type = document.getElementById('pmType').value;
+  const value = parseFloat(document.getElementById('pmValue').value);
+  const title = (document.getElementById('pmTitle').value || '').trim();
+  const start = document.getElementById('pmStart').value || null, end = document.getElementById('pmEnd').value || null;
+  if (!title) { showToast('Please give the promotion a title.'); return; }
+  if (!value || value <= 0) { showToast('Enter a discount amount.'); return; }
+  if (type === 'percent' && value > 100) { showToast('A percentage cannot be over 100.'); return; }
+  if (start && end && end < start) { showToast('End date must be after the start date.'); return; }
+  const existing = _roomPromos[roomId];
+  try {
+    const { db, doc, setDoc, serverTimestamp } = window._fb;
+    await setDoc(doc(db, 'promotions', 'room_' + roomId), {
+      roomId, roomName: r.name, title, description: (document.getElementById('pmDesc').value || '').trim(),
+      discountType: type, discountValue: value, startDate: start, endDate: end,
+      active: document.getElementById('pmActive').checked, showBookBtn: false,
+      createdAt: (existing && existing.createdAt) || serverTimestamp()
     });
-  } catch(e) { container.innerHTML = '<div class="empty-state">Failed to load promotions</div>'; }
+    closeModal(); showToast('Discount saved.'); loadPromotionsAdmin();
+  } catch (e) { showToast('Could not save: ' + e.message); }
 }
-
-async function togglePromoActive(id, currently) {
-  const { db, doc, updateDoc } = window._fb;
-  await updateDoc(doc(db, 'promotions', id), { active: !currently });
-  showToast(currently ? 'Promotion paused.' : 'Promotion activated.');
-  loadPromotionsAdmin();
-}
-
-async function deletePromotion(id) {
-  if (!confirm('Delete this promotion? This cannot be undone.')) return;
-  const { db, doc, deleteDoc } = window._fb;
-  await deleteDoc(doc(db, 'promotions', id));
-  showToast('Promotion deleted.'); loadPromotionsAdmin();
-}
-
-/* ── Page Images: Rooms Hero ─────────────── */
-function previewRoomsHero(input) {
-  const file = input.files[0]; if (!file) return;
-  const preview = document.getElementById('roomsHeroFilePreview');
-  const reader = new FileReader();
-  reader.onload = e => { preview.src = e.target.result; preview.style.display = 'block'; };
-  reader.readAsDataURL(file);
-}
-
-async function loadRoomsHeroImage() {
+async function togglePromoActive(roomId, on) {
   try {
-    const { db, doc } = window._fb;
-    const { getDoc } = await import('https://www.gstatic.com/firebasejs/11.7.3/firebase-firestore.js');
-    const snap = await getDoc(doc(db, 'site_settings', 'page_images'));
-    if (snap.exists() && snap.data().roomsHeroUrl) {
-      const url = snap.data().roomsHeroUrl;
-      const img = document.getElementById('roomsHeroCurrent');
-      const wrap = document.getElementById('roomsHeroCurrentWrap');
-      if (img) { img.src = url; wrap.style.display = 'block'; }
-    }
-  } catch(e) { console.warn('Could not load rooms hero:', e); }
+    const { db, doc, updateDoc } = window._fb;
+    await updateDoc(doc(db, 'promotions', 'room_' + roomId), { active: !!on });
+    showToast(on ? 'Discount is on.' : 'Discount is off.'); loadPromotionsAdmin();
+  } catch (e) { showToast('Could not update: ' + e.message); loadPromotionsAdmin(); }
 }
-
-async function saveRoomsHero() {
-  const fileInput = document.getElementById('roomsHeroFile');
-  if (!fileInput || !fileInput.files || !fileInput.files[0]) {
-    showToast('Please select an image first.'); return;
-  }
-  const btn = document.querySelector('#tab-pageimages .btn-copper');
-  btn.disabled = true; btn.textContent = 'Uploading…';
+async function removeRoomPromo(roomId) {
+  if (!confirm('Remove this discount from the room? You will need to set it up again to bring it back.')) return;
   try {
-    const { storage, ref, uploadBytesResumable, getDownloadURL, db, doc, updateDoc } = window._fb;
-    const { setDoc } = await import('https://www.gstatic.com/firebasejs/11.7.3/firebase-firestore.js');
-
-    // Upload to Firebase Storage
-    const storageRef = ref(storage, `site/rooms_hero_${Date.now()}`);
-    const bar = document.getElementById('roomsHeroProgress');
-    const fill = document.getElementById('roomsHeroFill');
-    if (bar) bar.style.display = 'block';
-    const url = await new Promise((resolve, reject) => {
-      const task = uploadBytesResumable(storageRef, fileInput.files[0]);
-      task.on('state_changed',
-        snap => { if (fill) fill.style.width = `${(snap.bytesTransferred / snap.totalBytes) * 100}%`; },
-        reject,
-        async () => { resolve(await getDownloadURL(task.snapshot.ref)); }
-      );
-    });
-    if (bar) { bar.style.display = 'none'; if(fill) fill.style.width = '0%'; }
-
-    // Save URL to Firestore site_settings/page_images
-    await setDoc(doc(db, 'site_settings', 'page_images'), { roomsHeroUrl: url }, { merge: true });
-
-    // Update preview
-    const img = document.getElementById('roomsHeroCurrent');
-    const wrap = document.getElementById('roomsHeroCurrentWrap');
-    if (img) { img.src = url; wrap.style.display = 'block'; }
-
-    showToast('Image saved!');
-  } catch(e) {
-    console.error(e); showToast('Upload failed. Try again.');
-  } finally {
-    btn.disabled = false; btn.textContent = 'Save Image';
-  }
-}
-
-/* ── Page Images: Events Hero ────────────── */
-function previewEventsHero(input) {
-  const file = input.files[0]; if (!file) return;
-  const preview = document.getElementById('eventsHeroFilePreview');
-  const reader = new FileReader();
-  reader.onload = e => { preview.src = e.target.result; preview.style.display = 'block'; };
-  reader.readAsDataURL(file);
-}
-
-async function loadEventsHeroImage() {
-  try {
-    const { db, doc } = window._fb;
-    const { getDoc } = await import('https://www.gstatic.com/firebasejs/11.7.3/firebase-firestore.js');
-    const snap = await getDoc(doc(db, 'site_settings', 'page_images'));
-    if (snap.exists() && snap.data().eventsHeroUrl) {
-      const url = snap.data().eventsHeroUrl;
-      const img = document.getElementById('eventsHeroCurrent');
-      const wrap = document.getElementById('eventsHeroCurrentWrap');
-      if (img) { img.src = url; wrap.style.display = 'block'; }
-    }
-  } catch(e) { console.warn('Could not load events hero:', e); }
-}
-
-async function saveEventsHero() {
-  const fileInput = document.getElementById('eventsHeroFile');
-  if (!fileInput || !fileInput.files || !fileInput.files[0]) {
-    showToast('Please select an image first.'); return;
-  }
-  const btn = document.getElementById('eventsHeroSaveBtn');
-  btn.disabled = true; btn.textContent = 'Uploading…';
-  try {
-    const { storage, ref, uploadBytesResumable, getDownloadURL, db, doc } = window._fb;
-    const { setDoc } = await import('https://www.gstatic.com/firebasejs/11.7.3/firebase-firestore.js');
-
-    const storageRef = ref(storage, `site/events_hero_${Date.now()}`);
-    const bar = document.getElementById('eventsHeroProgress');
-    const fill = document.getElementById('eventsHeroFill');
-    if (bar) bar.style.display = 'block';
-    const url = await new Promise((resolve, reject) => {
-      const task = uploadBytesResumable(storageRef, fileInput.files[0]);
-      task.on('state_changed',
-        snap => { if (fill) fill.style.width = `${(snap.bytesTransferred / snap.totalBytes) * 100}%`; },
-        reject,
-        async () => { resolve(await getDownloadURL(task.snapshot.ref)); }
-      );
-    });
-    if (bar) { bar.style.display = 'none'; if(fill) fill.style.width = '0%'; }
-
-    await setDoc(doc(db, 'site_settings', 'page_images'), { eventsHeroUrl: url }, { merge: true });
-
-    const img = document.getElementById('eventsHeroCurrent');
-    const wrap = document.getElementById('eventsHeroCurrentWrap');
-    if (img) { img.src = url; wrap.style.display = 'block'; }
-
-    showToast('Image saved!');
-  } catch(e) {
-    console.error(e); showToast('Upload failed. Try again.');
-  } finally {
-    btn.disabled = false; btn.textContent = 'Save Image';
-  }
+    const { db, doc, deleteDoc } = window._fb;
+    await deleteDoc(doc(db, 'promotions', 'room_' + roomId));
+    showToast('Discount removed.'); loadPromotionsAdmin();
+  } catch (e) { showToast('Could not remove: ' + e.message); }
 }
 
 // Per-tab loads + permission guard
@@ -2378,7 +2122,6 @@ const _origSwitchTab = switchTab;
 window.switchTab = function(tab) {
   if (!tabAllowed(tab)) { showToast('You do not have access to that section.'); return; }
   _origSwitchTab(tab);
-  if (tab === 'pageimages') { loadRoomsHeroImage(); loadEventsHeroImage(); }
   if (tab === 'promotions') { loadPromotionsAdmin(); }
   if (tab === 'requests')   { loadServiceRequests(); }
   if (tab === 'team')       { loadTeam(); }
@@ -2446,9 +2189,8 @@ async function loadTeam() {
 }
 async function addAdmin() {
   const email = (document.getElementById('teamEmail').value || '').trim().toLowerCase();
-  const permissions = { bookings: document.getElementById('tPermBookings').checked, requests: document.getElementById('tPermRequests').checked };
+  const permissions = { bookings: true, requests: true };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Enter a valid email address.'); return; }
-  if (!permissions.bookings && !permissions.requests) { showToast('Choose at least one area of access.'); return; }
   if (email === ((window._me && window._me.email) || '').toLowerCase()) { showToast('That is your own account.'); return; }
   try {
     const { db, doc, getDoc, setDoc, serverTimestamp } = window._fb;
@@ -2469,7 +2211,6 @@ function editAdmin(id) {
 }
 async function saveAdminAccess(id) {
   const permissions = { bookings: document.getElementById('ePermBookings').checked, requests: document.getElementById('ePermRequests').checked };
-  if (!permissions.bookings && !permissions.requests) { showToast('Choose at least one area of access.'); return; }
   try { const { db, doc, updateDoc } = window._fb; await updateDoc(doc(db, 'admins', id), { permissions }); closeModal(); showToast('Access updated.'); loadTeam(); }
   catch (e) { showToast('Error: ' + e.message); }
 }
@@ -2669,9 +2410,9 @@ function renderAbCalendar() {
   function isBooked(ds) { return _abBookedRanges.some(r => ds >= r.checkIn && ds < r.checkOut); }
 
   let html = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.625rem;">
-    <button onclick="abCalNav(-1)" ${atCurrent?'disabled style="opacity:0.25;cursor:default;width:28px;height:28px;border-radius:5px;border:1px solid var(--border-copper);background:rgba(255,255,255,0.04);font-size:1rem;color:var(--text-dim);"':'style="width:28px;height:28px;border-radius:5px;border:1px solid var(--border-copper);background:rgba(255,255,255,0.04);cursor:pointer;color:var(--copper-shine);font-size:1rem;"'}>&#8249;</button>
+    <button onclick="abCalNav(-1)" ${atCurrent?'disabled style="opacity:0.25;cursor:default;width:28px;height:28px;border-radius:5px;border:1px solid var(--border-copper);background:rgba(21,60,6,.05);font-size:1rem;color:var(--text-dim);"':'style="width:28px;height:28px;border-radius:5px;border:1px solid var(--border-copper);background:rgba(21,60,6,.05);cursor:pointer;color:var(--copper-shine);font-size:1rem;"'}>&#8249;</button>
     <div style="font-size:0.8rem;font-weight:700;color:var(--text);letter-spacing:0.03em;">${monthName}</div>
-    <button onclick="abCalNav(1)" style="width:28px;height:28px;border-radius:5px;border:1px solid var(--border-copper);background:rgba(255,255,255,0.04);cursor:pointer;color:var(--copper-shine);font-size:1rem;">&#8250;</button>
+    <button onclick="abCalNav(1)" style="width:28px;height:28px;border-radius:5px;border:1px solid var(--border-copper);background:rgba(21,60,6,.05);cursor:pointer;color:var(--copper-shine);font-size:1rem;">&#8250;</button>
   </div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;">`;
   ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d => { html += `<div style="text-align:center;font-size:0.6rem;font-weight:700;color:var(--text-dim);padding:4px 0;text-transform:uppercase;letter-spacing:0.06em;">${d}</div>`; });
   for (let i = 0; i < firstDay; i++) html += '<div></div>';
@@ -2684,7 +2425,7 @@ function renderAbCalendar() {
     if (isPast || booked) {
       html += `<div style="text-align:center;padding:6px 2px;font-size:0.75rem;border-radius:5px;color:var(--text-dim);text-decoration:line-through;cursor:not-allowed;user-select:none;" title="${booked?'Booked':''}">${d}</div>`;
     } else if (isCi || isCo) {
-      html += `<div onclick="abCalSelectDate('${ds}')" style="text-align:center;padding:6px 2px;font-size:0.75rem;border-radius:5px;background:var(--gold);color:#2A2D35;font-weight:700;cursor:pointer;user-select:none;">${d}</div>`;
+      html += `<div onclick="abCalSelectDate('${ds}')" style="text-align:center;padding:6px 2px;font-size:0.75rem;border-radius:5px;background:var(--gold);color:#153C06;font-weight:700;cursor:pointer;user-select:none;">${d}</div>`;
     } else if (inRange) {
       html += `<div onclick="abCalSelectDate('${ds}')" style="text-align:center;padding:6px 2px;font-size:0.75rem;border-radius:5px;background:rgba(201,169,97,0.2);color:var(--gold-bright);font-weight:600;cursor:pointer;user-select:none;">${d}</div>`;
     } else {
@@ -2695,7 +2436,7 @@ function renderAbCalendar() {
   html += `</div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.75rem;flex-wrap:wrap;gap:0.5rem;">
     <div style="display:flex;gap:1rem;font-size:0.65rem;color:var(--text-dim);">
       <span style="display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:10px;height:10px;background:rgba(201,169,97,0.12);border:1px solid rgba(201,169,97,0.3);border-radius:2px;"></span>Available</span>
-      <span style="display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:10px;height:10px;background:rgba(255,255,255,0.05);border-radius:2px;"></span>Unavailable</span>
+      <span style="display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:10px;height:10px;background:rgba(21,60,6,.05);border-radius:2px;"></span>Unavailable</span>
       ${ciVal?`<span style="display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:10px;height:10px;background:var(--gold);border-radius:2px;"></span>Selected</span>`:''}
     </div>
     <span style="font-size:0.65rem;color:var(--copper-shine);font-style:italic;">${instruction}</span>
