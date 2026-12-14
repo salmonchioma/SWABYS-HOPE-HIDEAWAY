@@ -850,6 +850,11 @@
     .job-empty { text-align: center; color: var(--text-muted); padding: 2rem 1rem; font-style: italic; }
     @media (max-width: 560px) { .job-card { flex-direction: column; align-items: stretch; } .job-card .btn-primary { justify-content: center; } }
 
+    .careers-strip { background: var(--lux-cream); padding: 2.5rem 1rem; }
+    .careers-strip-inner { max-width: 760px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap; }
+    .careers-strip-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; color: var(--text-primary); }
+    @media (max-width: 560px) { .careers-strip-inner { flex-direction: column; text-align: center; } }
+
     /* ─── SUB-NAV BAR ─────────────────────────────────
        Appears just below the main nav when triggered.
        Hidden by default, slides down on show.
@@ -2457,7 +2462,6 @@
         <li><a class="nav-link" data-page="rooms" onclick="navigateTo('rooms')">Rooms</a></li>
         <li><a class="nav-link" data-page="events" onclick="navigateTo('events')">Weddings &amp; Events</a></li>
         <li><a class="nav-link" data-page="reviews" onclick="navigateTo('reviews')">Reviews</a></li>
-        <li><a class="nav-link" data-page="careers" onclick="navigateTo('careers')">Careers</a></li>
       </ul>
       <!-- RIGHT: Call + thin divider + Location -->
       <div style="display:flex;align-items:center;gap:0;">
@@ -2482,8 +2486,6 @@
     <button class="sub-nav-link" id="snEvents" onclick="subNavGo('events')">Weddings &amp; Events</button>
     <div class="sub-nav-divider"></div>
     <button class="sub-nav-link" id="snReviews" onclick="subNavGo('reviews')">Reviews</button>
-    <div class="sub-nav-divider"></div>
-    <button class="sub-nav-link" id="snCareers" onclick="subNavGo('careers')">Careers</button>
   </div>
 
   <!-- PAGE 1: HOME -->
@@ -2566,6 +2568,16 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="careers-strip">
+      <div class="careers-strip-inner">
+        <div class="careers-strip-text">
+          <div class="up-eyebrow" style="margin-bottom:.35rem;">We're hiring</div>
+          <div class="careers-strip-title">Join the Swaby's Hope team</div>
+        </div>
+        <button class="btn-primary" onclick="navigateTo('careers')">View Careers</button>
       </div>
     </section>
 
