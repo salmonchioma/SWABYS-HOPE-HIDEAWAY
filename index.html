@@ -2571,7 +2571,7 @@
       </div>
     </section>
 
-    <section class="careers-strip">
+    <section class="careers-strip" id="careersStrip" style="display:none;">
       <div class="careers-strip-inner">
         <div class="careers-strip-text">
           <div class="up-eyebrow" style="margin-bottom:.35rem;">We're hiring</div>
@@ -5258,6 +5258,17 @@ async function submitJobApply() {
   } catch (e) { console.error(e); btn.disabled = false; btn.textContent = 'Submit Application'; fail('Something went wrong. Please try again or email us directly.'); }
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeJobApply(); });
+
+/* Show the "We're hiring" strip on the home page only when at least one job is posted */
+async function checkHiringStrip() {
+  const strip = document.getElementById('careersStrip'); if (!strip) return;
+  try {
+    const { db, collection, getDocs } = window._fb;
+    const snap = await getDocs(collection(db, 'careers'));
+    strip.style.display = snap.empty ? 'none' : '';
+  } catch (e) { strip.style.display = 'none'; }
+}
+document.addEventListener('DOMContentLoaded', checkHiringStrip);
 </script>
 </body>
 </html>
