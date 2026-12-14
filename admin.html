@@ -407,11 +407,13 @@ select option{background:var(--panel);color:var(--text)}
     <button class="nav-link" data-tab="bookings" onclick="switchTab('bookings');closeDrawer()">Bookings<span class="nav-badge" id="bkNavBadge">0</span></button>
     <button class="nav-link" data-tab="requests" onclick="switchTab('requests');closeDrawer()">Service requests<span class="nav-badge" id="reqNavBadge">0</span></button>
     <button class="nav-link" data-tab="promotions" onclick="switchTab('promotions');closeDrawer()">Promotions</button>
+    <button class="nav-link" data-tab="upcoming" onclick="switchTab('upcoming');closeDrawer()">Upcoming events</button>
   </div>
   <div class="nav-group">
     <div class="drawer-section-label">Website content</div>
     <button class="nav-link" data-tab="features" onclick="switchTab('features');closeDrawer()">Feature cards</button>
     <button class="nav-link" data-tab="rooms" onclick="switchTab('rooms');closeDrawer()">Rooms</button>
+    <button class="nav-link" data-tab="careers" onclick="switchTab('careers');closeDrawer()">Careers</button>
   </div>
   <div class="nav-group">
     <div class="drawer-section-label">Administration</div>
@@ -458,7 +460,7 @@ select option{background:var(--panel);color:var(--text)}
     <!-- TEAM -->
     <div class="dash-section" id="tab-team">
       <div class="section-header">
-        <div><h2 class="section-title">Team</h2><p class="section-sub">New admins can manage bookings and service requests. Website content and promotions stay with the owner.</p></div>
+        <div><h2 class="section-title">Team</h2><p class="section-sub">New admins can manage bookings and service requests. Team members can also post upcoming events. Everything else on the website stays with the owner.</p></div>
       </div>
       <div class="team-grid">
         <div class="panel">
@@ -551,6 +553,33 @@ select option{background:var(--panel);color:var(--text)}
       <div id="promoAdminList"><div class="empty-state">Loading rooms…</div></div>
     </div>
 
+    <!-- UPCOMING EVENTS -->
+    <div class="dash-section" id="tab-upcoming">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Upcoming events</h2>
+          <p class="section-sub">Shown to guests on the Weddings &amp; Events page. Each one comes down by itself after its end date.</p>
+        </div>
+        <button class="btn btn-copper" onclick="openUpEventModal()">Add event</button>
+      </div>
+      <div class="items-grid" id="upEventsList"><div class="empty-state">Loading…</div></div>
+    </div>
+
+    <!-- CAREERS (owner only) -->
+    <div class="dash-section" id="tab-careers">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Careers</h2>
+          <p class="section-sub">Open positions appear on the website's Careers page, where people can apply.</p>
+        </div>
+        <button class="btn btn-copper" onclick="openCareerModal()">Add job</button>
+      </div>
+      <div class="ov-cols">
+        <div class="panel"><h3 class="panel-title">Open positions</h3><div id="careersList"><div class="row-sub">Loading…</div></div></div>
+        <div class="panel"><h3 class="panel-title">Applications</h3><div id="applicationsList"><div class="row-sub">Loading…</div></div></div>
+      </div>
+    </div>
+
   </main>
 </div>
 
@@ -599,6 +628,8 @@ const TAB_LABELS = {
   rooms: 'Rooms',
   events: 'Events',
   promotions: 'Promotions',
+  upcoming: 'Upcoming Events',
+  careers: 'Careers',
   bookings: 'Bookings',
   requests: 'Service Requests'
 };
@@ -2123,6 +2154,8 @@ window.switchTab = function(tab) {
   if (!tabAllowed(tab)) { showToast('You do not have access to that section.'); return; }
   _origSwitchTab(tab);
   if (tab === 'promotions') { loadPromotionsAdmin(); }
+  if (tab === 'upcoming')   { loadUpEvents(); }
+  if (tab === 'careers')    { loadCareers(); loadApplications(); }
   if (tab === 'requests')   { loadServiceRequests(); }
   if (tab === 'team')       { loadTeam(); }
   if (tab === 'overview')   { try { renderOverview(); } catch(e) {} }
@@ -2133,7 +2166,7 @@ window.switchTab = function(tab) {
 function tabAllowed(t) {
   if (window._role === 'owner') return true;
   const p = window._perms || {};
-  return ({ overview: p.bookings, bookings: p.bookings, requests: p.requests })[t] === true;
+  return ({ overview: p.bookings, bookings: p.bookings, requests: p.requests, upcoming: true })[t] === true;
 }
 function applyRole() {
   document.querySelectorAll('[data-tab]').forEach(el => { el.style.display = tabAllowed(el.dataset.tab) ? '' : 'none'; });
@@ -2541,6 +2574,154 @@ async function saveManualBooking() {
     errEl.textContent = 'Failed to save: ' + e.message; errEl.style.display='block';
     btn.disabled=false; btn.textContent='Save Booking';
   }
+}
+
+/* ── Upcoming events (owner + team) ─────────────────────────── */
+let _upEvents = [];
+const _fmtDay = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); };
+
+async function loadUpEvents() {
+  const el = document.getElementById('upEventsList'); if (!el) return;
+  try {
+    const { db, collection, getDocs } = window._fb;
+    const snap = await getDocs(collection(db, 'upcomingEvents'));
+    _upEvents = []; snap.forEach(d => _upEvents.push({ id: d.id, ...d.data() }));
+    _upEvents.sort((a, b) => (a.endDate || '').localeCompare(b.endDate || ''));
+  } catch (e) { el.innerHTML = '<div class="empty-state">Could not load events. Check your Firestore rules.</div>'; return; }
+  if (!_upEvents.length) { el.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No upcoming events yet. Add one and it will appear on the website.</div>'; return; }
+  const today = window._localToday();
+  el.innerHTML = _upEvents.map(ev => {
+    const ended = ev.endDate && ev.endDate < today;
+    return `<div class="item-card" style="${ended ? 'opacity:.6;' : ''}">
+      <div class="item-card-img">${ev.imageUrl ? `<img src="${_esc(ev.imageUrl)}" alt="" />` : '<div class="no-img">No image</div>'}</div>
+      <div class="item-card-body">
+        <div class="item-card-title">${_esc(ev.title || 'Untitled')}</div>
+        <div class="item-card-meta">${ended ? 'Ended' : 'Comes down after'} ${_esc(_fmtDay(ev.endDate))}</div>
+      </div>
+      <div class="item-card-actions">
+        <button class="btn btn-outline btn-sm" onclick="openUpEventModal('${_esc(ev.id)}')">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteUpEvent('${_esc(ev.id)}')">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openUpEventModal(editId) {
+  const ev = editId ? _upEvents.find(x => x.id === editId) : null;
+  openModal(ev ? 'Edit event' : 'Add event');
+  document.getElementById('modalBody').innerHTML = `
+    <div class="form-group"><label class="form-label">Event title</label><input class="form-input" id="ueTitle" maxlength="100" placeholder="e.g. Valentine's Garden Dinner" value="${_esc(ev ? ev.title : '')}" /></div>
+    <div class="form-group"><label class="form-label">Event image</label>${fileInputHtml('ueImg')}</div>
+    <div class="form-group"><label class="form-label">Show until <span style="font-weight:400;color:var(--text-dim)">(last day it appears on the website)</span></label><input type="date" class="form-input" id="ueEnd" min="${window._localToday()}" value="${_esc(ev ? ev.endDate : '')}" /></div>`;
+  if (ev && ev.imageUrl) { const pv = document.getElementById('ueImgPreview'); pv.src = ev.imageUrl; pv.style.display = 'block'; }
+  document.getElementById('modalFooter').innerHTML = `
+    <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-copper" id="ueSaveBtn" onclick="saveUpEvent('${editId ? _esc(editId) : ''}')">Save</button>`;
+}
+
+async function saveUpEvent(editId) {
+  const title = gv('ueTitle'), endDate = gv('ueEnd');
+  const file = document.getElementById('ueImg').files[0];
+  const old = editId ? _upEvents.find(x => x.id === editId) : null;
+  if (!title) { showToast('Add a title.'); return; }
+  if (!endDate) { showToast('Choose the date it should come down.'); return; }
+  if (!file && !(old && old.imageUrl)) { showToast('Add an image.'); return; }
+  if (file && file.size > 5 * 1024 * 1024) { showToast('Image is too large. Keep it under 5 MB.'); return; }
+  const btn = document.getElementById('ueSaveBtn'); btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    const { db, collection, addDoc, doc, updateDoc, serverTimestamp } = window._fb;
+    const data = { title, endDate };
+    if (file) data.imageUrl = await uploadImage(file, `upcoming/${Date.now()}_${file.name.replace(/[^\w.\-]/g, '_')}`);
+    if (editId) { await updateDoc(doc(db, 'upcomingEvents', editId), data); }
+    else { await addDoc(collection(db, 'upcomingEvents'), { ...data, createdAt: serverTimestamp(), createdBy: (window._me && window._me.email) || '' }); }
+    if (file && old && old.imageUrl) _dropImage(old.imageUrl);
+    closeModal(); showToast('Event saved.'); loadUpEvents();
+  } catch (e) { console.error(e); showToast('Could not save: ' + e.message); btn.disabled = false; btn.textContent = 'Save'; }
+}
+
+async function deleteUpEvent(id) {
+  if (!confirm('Delete this event? It will disappear from the website.')) return;
+  const ev = _upEvents.find(x => x.id === id);
+  try {
+    const { db, doc, deleteDoc } = window._fb;
+    await deleteDoc(doc(db, 'upcomingEvents', id));
+    if (ev && ev.imageUrl) _dropImage(ev.imageUrl);
+    showToast('Event deleted.'); loadUpEvents();
+  } catch (e) { showToast('Could not delete: ' + e.message); }
+}
+function _dropImage(url) {
+  try { const { storage, ref, deleteObject } = window._fb; deleteObject(ref(storage, url)).catch(() => {}); } catch (e) {}
+}
+
+/* ── Careers (owner only) ───────────────────────────────────── */
+let _careers = [], _apps = [];
+async function loadCareers() {
+  const el = document.getElementById('careersList'); if (!el || window._role !== 'owner') return;
+  try {
+    const { db, collection, getDocs } = window._fb;
+    const snap = await getDocs(collection(db, 'careers'));
+    _careers = []; snap.forEach(d => _careers.push({ id: d.id, ...d.data() }));
+    _careers.sort((a, b) => ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0));
+  } catch (e) { el.innerHTML = '<div class="row-sub">Could not load jobs. Check your Firestore rules.</div>'; return; }
+  el.innerHTML = _careers.length ? _careers.map(j => `<div class="row" style="align-items:flex-start;">
+      <div class="row-main" style="white-space:normal;"><div class="row-title">${_esc(j.title)}</div><div class="row-sub" style="margin-top:2px;">${_esc(j.description)}</div></div>
+      <div style="display:flex;gap:.4rem;flex-shrink:0;"><button class="btn btn-outline btn-sm" onclick="openCareerModal('${_esc(j.id)}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteCareer('${_esc(j.id)}')">Delete</button></div>
+    </div>`).join('') : '<div class="row-sub">No jobs posted yet.</div>';
+}
+
+function openCareerModal(editId) {
+  const j = editId ? _careers.find(x => x.id === editId) : null;
+  openModal(j ? 'Edit job' : 'Add job');
+  document.getElementById('modalBody').innerHTML = `
+    <div class="form-group"><label class="form-label">Job title</label><input class="form-input" id="cjTitle" maxlength="100" placeholder="e.g. Front Desk Attendant" value="${_esc(j ? j.title : '')}" /></div>
+    <div class="form-group"><label class="form-label">Short description</label><textarea class="form-textarea" id="cjDesc" maxlength="600" placeholder="What the job involves and who should apply.">${_esc(j ? j.description : '')}</textarea></div>`;
+  document.getElementById('modalFooter').innerHTML = `
+    <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-copper" id="cjSaveBtn" onclick="saveCareer('${editId ? _esc(editId) : ''}')">Save</button>`;
+}
+
+async function saveCareer(editId) {
+  const title = gv('cjTitle'), description = gv('cjDesc');
+  if (!title || !description) { showToast('Add a title and a short description.'); return; }
+  const btn = document.getElementById('cjSaveBtn'); btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    const { db, collection, addDoc, doc, updateDoc, serverTimestamp } = window._fb;
+    if (editId) await updateDoc(doc(db, 'careers', editId), { title, description });
+    else await addDoc(collection(db, 'careers'), { title, description, createdAt: serverTimestamp() });
+    closeModal(); showToast('Job saved.'); loadCareers();
+  } catch (e) { showToast('Could not save: ' + e.message); btn.disabled = false; btn.textContent = 'Save'; }
+}
+
+async function deleteCareer(id) {
+  if (!confirm('Delete this job? It will be removed from the website.')) return;
+  try { const { db, doc, deleteDoc } = window._fb; await deleteDoc(doc(db, 'careers', id)); showToast('Job deleted.'); loadCareers(); }
+  catch (e) { showToast('Could not delete: ' + e.message); }
+}
+
+async function loadApplications() {
+  const el = document.getElementById('applicationsList'); if (!el || window._role !== 'owner') return;
+  try {
+    const { db, collection, getDocs } = window._fb;
+    const snap = await getDocs(collection(db, 'jobApplications'));
+    _apps = []; snap.forEach(d => _apps.push({ id: d.id, ...d.data() }));
+    _apps.sort((a, b) => ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0));
+  } catch (e) { el.innerHTML = '<div class="row-sub">Could not load applications. Check your Firestore rules.</div>'; return; }
+  el.innerHTML = _apps.length ? _apps.map(a => {
+    const when = a.createdAt && a.createdAt.seconds ? new Date(a.createdAt.seconds * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+    return `<div class="row" style="align-items:flex-start;">
+      <div class="row-main" style="white-space:normal;">
+        <div class="row-title">${_esc(a.name)} <span class="row-sub">· ${_esc(a.jobTitle || 'Job')}${when ? ' · ' + when : ''}</span></div>
+        <div class="row-sub"><a href="mailto:${_esc(a.email)}" style="text-decoration:underline;">${_esc(a.email)}</a> · <a href="tel:${_esc(a.phone)}" style="text-decoration:underline;">${_esc(a.phone)}</a></div>
+        ${a.message ? `<div class="row-sub" style="margin-top:4px;color:var(--text-2);">${_esc(a.message)}</div>` : ''}
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="deleteApplication('${_esc(a.id)}')">Delete</button>
+    </div>`;
+  }).join('') : '<div class="row-sub">No applications yet.</div>';
+}
+async function deleteApplication(id) {
+  if (!confirm('Delete this application?')) return;
+  try { const { db, doc, deleteDoc } = window._fb; await deleteDoc(doc(db, 'jobApplications', id)); showToast('Application deleted.'); loadApplications(); }
+  catch (e) { showToast('Could not delete: ' + e.message); }
 }
 </script>
 </body>

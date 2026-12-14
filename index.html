@@ -830,6 +830,26 @@
 
     .nav-toggle { display: none; }
 
+
+    /* ── Upcoming events + Careers ── */
+    .up-section { background: var(--lux-cream); padding: 4rem 0 5rem; }
+    .up-head { text-align: center; margin-bottom: 2.25rem; }
+    .up-eyebrow { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; color: var(--copper-deep); margin-bottom: 0.6rem; }
+    .up-title { font-family: var(--font-display); font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 500; color: var(--text-primary); }
+    .up-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    .up-card { background: #fff; border: 1px solid rgba(248,196,76,0.28); border-radius: var(--radius-lg, 14px); overflow: hidden; box-shadow: 0 2px 12px rgba(21,60,6,0.06); transition: transform .3s var(--ease-out), box-shadow .3s; }
+    .up-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(21,60,6,0.12); }
+    .up-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .up-card-body { padding: 1rem 1.25rem 1.2rem; }
+    .up-card-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; color: var(--text-primary); line-height: 1.3; }
+    .up-card-date { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.35rem; }
+    .jobs-wrap { max-width: 760px; margin: 0 auto; padding: 0 1rem; display: grid; gap: 1rem; }
+    .job-card { background: #fff; border: 1px solid rgba(248,196,76,0.28); border-left: 3px solid var(--copper); border-radius: 12px; padding: 1.4rem 1.5rem; display: flex; gap: 1.25rem; align-items: center; justify-content: space-between; box-shadow: 0 2px 12px rgba(21,60,6,0.05); }
+    .job-card-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; color: var(--text-primary); margin-bottom: 0.3rem; }
+    .job-card-desc { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.65; }
+    .job-empty { text-align: center; color: var(--text-muted); padding: 2rem 1rem; font-style: italic; }
+    @media (max-width: 560px) { .job-card { flex-direction: column; align-items: stretch; } .job-card .btn-primary { justify-content: center; } }
+
     /* ─── SUB-NAV BAR ─────────────────────────────────
        Appears just below the main nav when triggered.
        Hidden by default, slides down on show.
@@ -2437,6 +2457,7 @@
         <li><a class="nav-link" data-page="rooms" onclick="navigateTo('rooms')">Rooms</a></li>
         <li><a class="nav-link" data-page="events" onclick="navigateTo('events')">Weddings &amp; Events</a></li>
         <li><a class="nav-link" data-page="reviews" onclick="navigateTo('reviews')">Reviews</a></li>
+        <li><a class="nav-link" data-page="careers" onclick="navigateTo('careers')">Careers</a></li>
       </ul>
       <!-- RIGHT: Call + thin divider + Location -->
       <div style="display:flex;align-items:center;gap:0;">
@@ -2461,6 +2482,8 @@
     <button class="sub-nav-link" id="snEvents" onclick="subNavGo('events')">Weddings &amp; Events</button>
     <div class="sub-nav-divider"></div>
     <button class="sub-nav-link" id="snReviews" onclick="subNavGo('reviews')">Reviews</button>
+    <div class="sub-nav-divider"></div>
+    <button class="sub-nav-link" id="snCareers" onclick="subNavGo('careers')">Careers</button>
   </div>
 
   <!-- PAGE 1: HOME -->
@@ -2575,7 +2598,31 @@
       </div>
     </section>
 
+    <section class="up-section" id="upcomingSection" style="display:none;">
+      <div class="container">
+        <div class="up-head">
+          <div class="up-eyebrow">What's coming</div>
+          <h2 class="up-title">Upcoming Events</h2>
+        </div>
+        <div class="up-grid" id="upcomingGrid"></div>
+      </div>
+    </section>
+
   </div><!-- /page-events -->
+
+  <!-- PAGE: CAREERS -->
+  <div class="page" id="page-careers">
+    <div class="reviews-hero">
+      <div class="reviews-hero-inner">
+        <div class="reviews-eyebrow">Join Our Team</div>
+        <h1 class="reviews-hero-title">Careers at Swaby's Hope</h1>
+        <p class="reviews-hero-sub" style="margin-bottom:0;">Come work with us in Spur Tree. See what's open below and send us your application.</p>
+      </div>
+    </div>
+    <section class="reviews-section">
+      <div class="jobs-wrap" id="jobsList"><div class="job-empty">Loading…</div></div>
+    </section>
+  </div><!-- /page-careers -->
 
   <!-- PAGE 4: REVIEWS -->
   <div class="page" id="page-reviews">
@@ -2935,6 +2982,29 @@
       </div>
     </div>
   </div>
+  <!-- JOB APPLICATION MODAL -->
+  <div class="booking-modal-scrim" id="jobApplyScrim" onclick="if(event.target===this)closeJobApply()">
+    <div class="booking-modal">
+      <button class="booking-modal-close" onclick="closeJobApply()">&#215;</button>
+      <h3 class="booking-modal-title">Apply</h3>
+      <div class="booking-modal-room" id="jaJobTitle"></div>
+      <div id="jaSuccess" style="display:none;text-align:center;padding:1.5rem 0;">
+        <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:500;margin-bottom:0.5rem;">Application sent</h3>
+        <p style="color:var(--text-muted);line-height:1.7;">Thank you. We'll be in touch if your application is a match.</p>
+      </div>
+      <div id="jaWrap">
+        <div class="form-row">
+          <div class="form-group"><label for="jaName" class="form-label">Full Name <span class="required">*</span></label><input type="text" class="form-input" id="jaName" maxlength="120" placeholder="Your full name" /></div>
+          <div class="form-group"><label for="jaPhone" class="form-label">Phone <span class="required">*</span></label><input type="tel" class="form-input" id="jaPhone" maxlength="40" placeholder="+1 (876) ..." /></div>
+        </div>
+        <div class="form-group"><label for="jaEmail" class="form-label">Email <span class="required">*</span></label><input type="email" class="form-input" id="jaEmail" maxlength="200" placeholder="you@email.com" /></div>
+        <div class="form-group"><label for="jaMsg" class="form-label">Tell us about yourself</label><textarea class="form-textarea" id="jaMsg" maxlength="1500" placeholder="Your experience and why you'd like to join us." style="min-height:100px;"></textarea></div>
+        <div id="jaError" style="display:none;background:rgba(220,38,38,0.07);border:1px solid rgba(220,38,38,0.25);border-radius:6px;padding:0.625rem 0.875rem;font-size:0.78rem;color:#DC2626;margin-bottom:0.75rem;"></div>
+        <button class="btn-primary form-submit" id="jaSubmitBtn" onclick="submitJobApply()" style="width:100%;justify-content:center;">Submit Application</button>
+      </div>
+    </div>
+  </div>
+
   <!-- EVENT INQUIRY MODAL -->
   <div class="booking-modal-scrim" id="eventInquiryScrim" onclick="if(event.target===this)closeEventInquiryModal()">
     <div class="booking-modal">
@@ -3002,6 +3072,7 @@
             <li><a href="#">Guided Tours</a></li>
             <li><a href="#">Event Planning</a></li>
             <li><a href="#">Gift Vouchers</a></li>
+            <li><a href="#careers" onclick="navigateTo('careers');return false;">Careers</a></li>
           </ul>
         </div>
         <div>
@@ -3664,6 +3735,8 @@ if (!window._localToday) {
       const footer = document.getElementById('siteFooter');
       if (footer) footer.style.display = (page === 'home') ? '' : 'none';
       if (page === 'rooms' && !window._roomsRendered && window._roomsData && window._roomsData.length > 0) { renderRooms(); window._roomsRendered = true; }
+      if (page === 'events') loadUpcomingEvents();
+      if (page === 'careers') loadJobs();
       if (page === 'events') {
         setTimeout(() => {
           const eventsPage = document.getElementById('page-events');
@@ -3672,7 +3745,7 @@ if (!window._localToday) {
       }
       setTimeout(initReveal, 100);
       document.getElementById('subNav').classList.add('open');
-      const snMap = { home: 'snHome', rooms: 'snRooms', events: 'snEvents', reviews: 'snReviews' };
+      const snMap = { home: 'snHome', rooms: 'snRooms', events: 'snEvents', reviews: 'snReviews', careers: 'snCareers' };
       document.querySelectorAll('.sub-nav-link').forEach(l => l.classList.remove('active'));
       const snTarget = document.getElementById(snMap[page]);
       if (snTarget) snTarget.classList.add('active');
@@ -3689,7 +3762,7 @@ if (!window._localToday) {
 
     function subNavGo(page) {
       navigateTo(page);
-      const map = { home: 'snHome', rooms: 'snRooms', events: 'snEvents', reviews: 'snReviews' };
+      const map = { home: 'snHome', rooms: 'snRooms', events: 'snEvents', reviews: 'snReviews', careers: 'snCareers' };
       document.querySelectorAll('.sub-nav-link').forEach(l => l.classList.remove('active'));
       const target = document.getElementById(map[page]);
       if (target) target.classList.add('active');
@@ -5087,5 +5160,92 @@ if (!window._localToday) {
       window.addEventListener('load',()=>setTimeout(()=>{(st==='success'||st==='balance_success')&&bid?receipt(st==='balance_success'):box(...(msg[st]||['','']))},400));
     })();
   </script>
+
+<script>
+/* ── Upcoming events (auto-hide after end date) + Careers ── */
+const _escH = v => String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const _safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
+let _upLoaded = false, _jobsCache = [];
+
+async function loadUpcomingEvents() {
+  const sec = document.getElementById('upcomingSection'), grid = document.getElementById('upcomingGrid');
+  if (!sec || !grid) return;
+  try {
+    const { db, collection, getDocs } = window._fb;
+    const snap = await getDocs(collection(db, 'upcomingEvents'));
+    const today = window._localToday();
+    const items = [];
+    snap.forEach(d => { const e = d.data(); if (e.endDate && e.endDate >= today && _safeUrl(e.imageUrl)) items.push(e); });
+    items.sort((a, b) => a.endDate.localeCompare(b.endDate));
+    if (!items.length) { sec.style.display = 'none'; return; }
+    grid.innerHTML = items.map(e => {
+      const [y, m, d] = e.endDate.split('-');
+      const when = new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      return `<article class="up-card"><img src="${_escH(_safeUrl(e.imageUrl))}" alt="${_escH(e.title)}" loading="lazy" />
+        <div class="up-card-body"><div class="up-card-title">${_escH(e.title)}</div><div class="up-card-date">Until ${when}</div></div></article>`;
+    }).join('');
+    sec.style.display = '';
+  } catch (err) { console.error(err); sec.style.display = 'none'; }
+}
+
+async function loadJobs() {
+  const el = document.getElementById('jobsList'); if (!el) return;
+  try {
+    const { db, collection, getDocs } = window._fb;
+    const snap = await getDocs(collection(db, 'careers'));
+    _jobsCache = []; snap.forEach(d => _jobsCache.push({ id: d.id, ...d.data() }));
+    _jobsCache.sort((a, b) => ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0));
+  } catch (err) { el.innerHTML = '<div class="job-empty">Could not load positions. Please try again soon.</div>'; return; }
+  if (!_jobsCache.length) { el.innerHTML = '<div class="job-empty">There are no open positions right now. Please check back soon.</div>'; return; }
+  el.innerHTML = _jobsCache.map((j, i) => `<div class="job-card">
+      <div><div class="job-card-title">${_escH(j.title)}</div><div class="job-card-desc">${_escH(j.description)}</div></div>
+      <button class="btn-primary" onclick="openJobApply(${i})">Apply</button>
+    </div>`).join('');
+}
+
+let _applyJob = null;
+function openJobApply(i) {
+  _applyJob = _jobsCache[i]; if (!_applyJob) return;
+  document.getElementById('jaJobTitle').textContent = _applyJob.title;
+  document.getElementById('jaSuccess').style.display = 'none';
+  document.getElementById('jaWrap').style.display = 'block';
+  document.getElementById('jaError').style.display = 'none';
+  const u = window._currentUser, p = window._userProfile || {};
+  document.getElementById('jaName').value = p.displayName || (u && u.displayName) || '';
+  document.getElementById('jaEmail').value = p.email || (u && u.email) || '';
+  document.getElementById('jaPhone').value = p.phone || '';
+  document.getElementById('jaMsg').value = '';
+  const b = document.getElementById('jaSubmitBtn'); b.disabled = false; b.textContent = 'Submit Application';
+  document.getElementById('jobApplyScrim').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeJobApply() {
+  document.getElementById('jobApplyScrim').classList.remove('open');
+  document.body.style.overflow = '';
+}
+async function submitJobApply() {
+  const v = id => document.getElementById(id).value.trim();
+  const name = v('jaName'), phone = v('jaPhone'), email = v('jaEmail'), message = v('jaMsg');
+  const err = document.getElementById('jaError');
+  const fail = t => { err.textContent = t; err.style.display = 'block'; };
+  if (!name || !phone || !email) return fail('Please fill in your name, phone and email.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please enter a valid email address.');
+  err.style.display = 'none';
+  const btn = document.getElementById('jaSubmitBtn'); btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const { db, collection, addDoc, serverTimestamp } = window._fb;
+    await addDoc(collection(db, 'jobApplications'), {
+      jobId: _applyJob.id, jobTitle: _applyJob.title, name, phone, email,
+      message: message || null,
+      uid: (window._currentUser && window._currentUser.uid) || null,
+      createdAt: serverTimestamp()
+    });
+    document.getElementById('jaWrap').style.display = 'none';
+    document.getElementById('jaSuccess').style.display = 'block';
+    setTimeout(closeJobApply, 3500);
+  } catch (e) { console.error(e); btn.disabled = false; btn.textContent = 'Submit Application'; fail('Something went wrong. Please try again or email us directly.'); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeJobApply(); });
+</script>
 </body>
 </html>
